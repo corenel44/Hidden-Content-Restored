@@ -165,7 +165,7 @@ namespace hiddencontent
             _headerTitle.Top.Set(1f, 0f);
             _panel.Append(_headerTitle);
 
-            // Кнопка сворачивания — пиксельная скруглённая кнопка с шевроном
+            // Кнопка сворачивания - пиксельная скруглённая кнопка с шевроном
             _toggleButton = new UIElement();
             _toggleButton.Width.Set(22f, 0f);
             _toggleButton.Height.Set(22f, 0f);
@@ -339,7 +339,7 @@ namespace hiddencontent
                 spriteBatch.Draw(px, new Rectangle(trackX, thumbY, trackW, thumbH), new Color(110, 165, 245, 230));
             }
 
-            // Кнопка сворачивания — пиксельная скруглённая плашка
+            // Кнопка сворачивания - пиксельная скруглённая плашка
             CalculatedStyle btnDims = _toggleButton.GetDimensions();
             bool hovered = _toggleButton.ContainsPoint(Main.MouseScreen);
 

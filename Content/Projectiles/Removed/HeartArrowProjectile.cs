@@ -43,7 +43,7 @@ namespace hiddencontent.Content.Projectiles.Removed
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            // Единственный враг с иммунитетом к Stunned — Duke Fishron
+            // Единственный враг с иммунитетом к Stunned - Duke Fishron
             if (target.type == NPCID.DukeFishron)
                 return;
 

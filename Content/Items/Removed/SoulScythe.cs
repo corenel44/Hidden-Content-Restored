@@ -30,9 +30,9 @@ namespace hiddencontent.Content.Items.Removed
             {
                 int dustType = Main.rand.Next(5) switch
                 {
-                    0 or 1 => DustID.PinkFairy,   // 71 — розовые светящиеся пузырьки
-                    2 or 3 => DustID.BlueFairy,   // 73 — голубые светящиеся пузырьки
-                    _ => DustID.GreenFairy        // 72 — редкие бледно-зелёные
+                    0 or 1 => DustID.PinkFairy,   // 71 - розовые светящиеся пузырьки
+                    2 or 3 => DustID.BlueFairy,   // 73 - голубые светящиеся пузырьки
+                    _ => DustID.GreenFairy        // 72 - редкие бледно-зелёные
                 };
 
                 Dust dust = Dust.NewDustDirect(

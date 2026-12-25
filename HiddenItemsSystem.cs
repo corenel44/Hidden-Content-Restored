@@ -137,7 +137,7 @@ namespace hiddencontent
         private static void FixFirstFractalVisualClone(On_Player.orig_ResetEffects orig, Player self)
         {
             // Визуальный клон игрока, который Terraria создаёт для Первого фрактала в DrawSuperSpecialProjectiles,
-            // создаётся с пустым массивом modPlayers — из-за этого падают ResetEffects, ResetVisibleAccessories,
+            // создаётся с пустым массивом modPlayers - из-за этого падают ResetEffects, ResetVisibleAccessories,
             // UpdateDyes, PlayerFrame и DrawPlayer. Заполняем modPlayers клона копиями от LocalPlayer.
             if (Main.netMode != NetmodeID.Server && ModPlayersField != null && Main.player != null)
             {
@@ -290,7 +290,7 @@ namespace hiddencontent
                 item.rare = ItemRarityID.Blue;
                 item.value = Item.sellPrice(silver: 50);
             }
-            // Фазовый искривляющий отражатель (2881) — Марсианское безумие (пост-Голем)
+            // Фазовый искривляющий отражатель (2881) - Марсианское безумие (пост-Голем)
             else if (item.type == ItemID.PhasicWarpEjector)
             {
                 item.damage = 84;
@@ -544,7 +544,7 @@ namespace hiddencontent
                 {
                     if (!PerformPhaseWarp(projectile, preferredExcludeNpc: -1))
                     {
-                        // Врагов рядом нет — возвращаемся к игроку как фазовый бумеранг
+                        // Врагов рядом нет - возвращаемся к игроку как фазовый бумеранг
                         ReturnToOwner(projectile);
                     }
                 }

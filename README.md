@@ -14,12 +14,12 @@ A mod for Terraria (tModLoader) that restores unobtainable, unimplemented, and r
 
 Browse and use restored items directly from the in-game panel:
 
-- **Unobtainable items** — unlocks items such as `First Fractal`, luminite axes/hammers/chainsaws, and hidden treasure bags.
-- **Unimplemented content** — placeholder items that formally exist in the game but lack mechanics or stats, implemented with a focus on lore.
-- **Removed content** — restores removed items from old-gen console and mobile versions (including George's set, Fabulous set, Egg Cannon, Holy Hand Grenade, Heart Arrow, Icemourne, and more).
-- **Convenient in-game panel** — toggleable interface with tabs by category: **Unobtainable**, **Unimplemented**, and **Removed**.
-- **Mod Config** — customize mod settings to your liking.
-- **Multiplayer synchronization** — item and projectile behavior is properly synced over the network.
+- **Unobtainable items** - unlocks items such as `First Fractal`, luminite axes/hammers/chainsaws, and hidden treasure bags.
+- **Unimplemented content** - placeholder items that formally exist in the game but lack mechanics or stats, implemented with a focus on lore.
+- **Removed content** - restores removed items from old-gen console and mobile versions (including George's set, Fabulous set, Egg Cannon, Holy Hand Grenade, Heart Arrow, Icemourne, and more).
+- **Convenient in-game panel** - toggleable interface with tabs by category: **Unobtainable**, **Unimplemented**, and **Removed**.
+- **Mod Config** - customize mod settings to your liking.
+- **Multiplayer synchronization** - item and projectile behavior is properly synced over the network.
 
 ## What's New in v0.2
 - Added the first wave of **removed items** (weapons, ammo, and vanity sets from Old-Gen / 3DS / Mobile).
@@ -50,4 +50,4 @@ Browse and use restored items directly from the in-game panel:
 - Report a bug or suggest an idea: [Issues](../../issues)
 
 ---
-- [Overpressure](https://github.com/corenel44/Overpressure/) — another mod created by me
+- [Overpressure](https://github.com/corenel44/Overpressure/) - another mod created by me

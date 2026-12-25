@@ -28,8 +28,8 @@ namespace hiddencontent.Content.Projectiles.Removed
 
         public override void AI()
         {
-            // Если спрайт ZapinatorProjectile.png нарисован горизонтально (как на вики) — оставь так.
-            // Если вертикально (остриём вверх) — добавь + MathHelper.PiOver2
+            // Если спрайт ZapinatorProjectile.png нарисован горизонтально (как на вики) - оставь так.
+            // Если вертикально (остриём вверх) - добавь + MathHelper.PiOver2
             Projectile.rotation = Projectile.velocity.ToRotation();
 
             if (!Main.dedServ)
