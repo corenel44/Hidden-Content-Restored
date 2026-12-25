@@ -1,0 +1,4 @@
+displayName = Hidden Content Restored
+author = corenel44
+version = 0.2
+homepage = https://github.com/corenel44/Hidden-Content-Restored

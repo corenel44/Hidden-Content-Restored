@@ -1,0 +1,681 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using Terraria.Utilities;
+using hiddencontent.Content.Items.Removed;
+using hiddencontent.Content.Projectiles.Removed;
+
+namespace hiddencontent
+{
+    public enum HiddenItemCategory
+    {
+        Unobtainable,
+        Unimplemented,
+        Removed
+    }
+
+    public class HiddenItemsSystem : ModSystem
+    {
+        private static readonly FieldInfo ModPlayersField = FindModPlayersField();
+
+        // Недоступные предметы (последовательность сохранена)
+        public static readonly int[] UnobtainableItemIds =
+        {
+            ItemID.FirstFractal,
+
+            // Vortex
+            ItemID.VortexAxe,
+            ItemID.VortexChainsaw,
+            ItemID.VortexHammer,
+
+            // Nebula
+            ItemID.NebulaAxe,
+            ItemID.NebulaChainsaw,
+            ItemID.NebulaHammer,
+
+            // Solar Flare
+            ItemID.SolarFlareAxe,
+            ItemID.SolarFlareChainsaw,
+            ItemID.SolarFlareHammer,
+
+            // Stardust
+            ItemID.StardustAxe,
+            ItemID.StardustChainsaw,
+            ItemID.StardustHammer,
+
+            // Скрытые мешки с сокровищами
+            ItemID.CultistBossBag,
+
+            // Скрытые знамёна
+            ItemID.BlueCultistFighterBanner,
+            ItemID.WhiteCultistArcherBanner,
+            ItemID.WhiteCultistCasterBanner,
+            ItemID.WhiteCultistFighterBanner,
+            ItemID.SeveredHandBanner,
+            ItemID.PoisonousSporeBanner,
+
+            // Прочие недоступные
+            ItemID.SkeletonBow,
+            ItemID.BoneBlock
+        };
+
+        // Нереализованные предметы (последовательность сохранена)
+        public static readonly int[] UnimplementedItemIds =
+        {
+            ItemID.BossBagDarkMage,
+            ItemID.BossBagOgre,
+            ItemID.ApplePieSlice,
+            ItemID.EtherianJavelin,
+            ItemID.BoringBow,
+            ItemID.GoblinMask,
+            ItemID.OgreMask,
+            ItemID.GoblinBomberCap,
+            ItemID.KoboldDynamiteBackpack,
+            ItemID.PhasicWarpEjector,
+        };
+
+        // Удалённые предметы
+        public static int[] RemovedItemIds { get; private set; } = Array.Empty<int>();
+        public static int[] RestoredItemIds { get; private set; } = Array.Empty<int>();
+        public static HashSet<int> RestoredItemSet { get; private set; } = new();
+
+        private static int[] BuildAllRestoredItemIds()
+        {
+            var all = new List<int>(UnobtainableItemIds.Length + UnimplementedItemIds.Length + RemovedItemIds.Length);
+            all.AddRange(UnobtainableItemIds);
+            all.AddRange(UnimplementedItemIds);
+            all.AddRange(RemovedItemIds);
+            return all.ToArray();
+        }
+
+        public static int[] GetItemsByCategory(HiddenItemCategory category) => category switch
+        {
+            HiddenItemCategory.Unobtainable => UnobtainableItemIds,
+            HiddenItemCategory.Unimplemented => UnimplementedItemIds,
+            HiddenItemCategory.Removed => RemovedItemIds,
+            _ => UnobtainableItemIds
+        };
+
+        private static FieldInfo FindModPlayersField()
+        {
+            FieldInfo fallback = null;
+            foreach (FieldInfo field in typeof(Player).GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public))
+            {
+                if (field.FieldType == typeof(ModPlayer[]))
+                {
+                    if (field.Name.Equals("modPlayers", StringComparison.OrdinalIgnoreCase))
+                        return field;
+
+                    fallback ??= field;
+                }
+            }
+            return fallback;
+        }
+
+        public override void Load()
+        {
+            if (Main.dedServ) return;
+
+            On_Player.ResetEffects += FixFirstFractalVisualClone;
+        }
+
+        public override void Unload()
+        {
+            On_Player.ResetEffects -= FixFirstFractalVisualClone;
+        }
+
+        private static void FixFirstFractalVisualClone(On_Player.orig_ResetEffects orig, Player self)
+        {
+            // Визуальный клон игрока, который Terraria создаёт для Первого фрактала в DrawSuperSpecialProjectiles,
+            // создаётся с пустым массивом modPlayers — из-за этого падают ResetEffects, ResetVisibleAccessories,
+            // UpdateDyes, PlayerFrame и DrawPlayer. Заполняем modPlayers клона копиями от LocalPlayer.
+            if (Main.netMode != NetmodeID.Server && ModPlayersField != null && Main.player != null)
+            {
+                Player templatePlayer = Main.LocalPlayer;
+                if (templatePlayer != null && self != templatePlayer)
+                {
+                    ReadOnlySpan<ModPlayer> templateModPlayers = templatePlayer.ModPlayers;
+                    if (templateModPlayers.Length > 0 && self.ModPlayers.Length != templateModPlayers.Length)
+                    {
+                        var cloneModPlayers = new ModPlayer[templateModPlayers.Length];
+                        for (int i = 0; i < templateModPlayers.Length; i++)
+                        {
+                            cloneModPlayers[i] = templateModPlayers[i].NewInstance(self);
+                        }
+                        ModPlayersField.SetValue(self, cloneModPlayers);
+                    }
+                }
+            }
+
+            orig(self);
+        }
+
+        public override void SetStaticDefaults()
+        {
+            RemovedItemIds = new[]
+            {
+                ModContent.ItemType<SoulScythe>(),
+                ModContent.ItemType<Scythe>(),
+                ModContent.ItemType<Icemourne>(),
+                ModContent.ItemType<EggCannon>(),
+                ModContent.ItemType<RomanCandle>(),
+                ModContent.ItemType<VulcanRepeater>(),
+                ModContent.ItemType<VulcanBolt>(),
+                ModContent.ItemType<Sharanga>(),
+                ModContent.ItemType<SpectralArrow>(),
+                ModContent.ItemType<HeartArrow>(),
+                ModContent.ItemType<HolyHandGrenade>(),
+                ModContent.ItemType<Tizona>(),
+                ModContent.ItemType<Tonbogiri>(),
+                ModContent.ItemType<Zapinator>(),
+                ModContent.ItemType<SoulOfBlight>(),
+                ModContent.ItemType<DragonMask>(),
+                ModContent.ItemType<DragonBreastplate>(),
+                ModContent.ItemType<DragonGreaves>(),
+                ModContent.ItemType<TitanHelmet>(),
+                ModContent.ItemType<TitanMail>(),
+                ModContent.ItemType<TitanLeggings>(),
+                ModContent.ItemType<SpectralHeadgear>(),
+                ModContent.ItemType<SpectralArmor>(),
+                ModContent.ItemType<SpectralSubligar>(),
+                ModContent.ItemType<GeorgesHat>(),
+                ModContent.ItemType<GeorgesTuxedoShirt>(),
+                ModContent.ItemType<GeorgesTuxedoPants>(),
+                ModContent.ItemType<FabulousRibbon>(),
+                ModContent.ItemType<FabulousDress>(),
+                ModContent.ItemType<FabulousSlippers>(),
+            };
+
+            RestoredItemIds = BuildAllRestoredItemIds();
+            RestoredItemSet = new HashSet<int>(RestoredItemIds);
+
+            foreach (int id in RestoredItemIds)
+            {
+                if (id >= 0 && id < ItemID.Sets.Deprecated.Length)
+                {
+                    ItemID.Sets.Deprecated[id] = false;
+                }
+            }
+        }
+    }
+
+    public class RestoredContentGlobalItem : GlobalItem
+    {
+        public override bool AppliesToEntity(Item entity, bool lateInstantiation)
+            => HiddenItemsSystem.RestoredItemSet.Contains(entity.type);
+
+        public override void SetDefaults(Item item)
+        {
+            // Скрытые мешки с сокровищами
+            if (item.type is ItemID.CultistBossBag or ItemID.BossBagDarkMage or ItemID.BossBagOgre)
+            {
+                item.maxStack = Item.CommonMaxStack;
+                item.consumable = true;
+                item.rare = ItemRarityID.Expert;
+                item.expert = true;
+            }
+            // Кусочек яблочного пирога
+            else if (item.type == ItemID.ApplePieSlice)
+            {
+                item.DefaultToFood(22, 20, BuffID.WellFed2, 14400);
+                item.value = Item.sellPrice(silver: 20);
+                item.rare = ItemRarityID.Green;
+            }
+            // Этерийское метательное копьё (3850)
+            else if (item.type == ItemID.EtherianJavelin)
+            {
+                item.damage = 28;
+                item.DamageType = DamageClass.Ranged;
+                item.width = 18;
+                item.height = 42;
+                item.useTime = 20;
+                item.useAnimation = 20;
+                item.useStyle = ItemUseStyleID.Swing;
+                item.noMelee = true;
+                item.noUseGraphic = true;
+                item.knockBack = 4.5f;
+                item.value = Item.sellPrice(copper: 50);
+                item.rare = ItemRarityID.Blue;
+                item.UseSound = SoundID.Item1;
+                item.autoReuse = true;
+                item.consumable = false;
+                item.shoot = ModContent.ProjectileType<EtherianJavelinProjectile>();
+                item.shootSpeed = 12f;
+            }
+            // Скучный лук (3853)
+            else if (item.type == ItemID.BoringBow)
+            {
+                item.damage = 25;
+                item.DamageType = DamageClass.Ranged;
+                item.width = 16;
+                item.height = 32;
+                item.useTime = 24;
+                item.useAnimation = 24;
+                item.useStyle = ItemUseStyleID.Shoot;
+                item.noMelee = true;
+                item.knockBack = 2f;
+                item.value = Item.sellPrice(silver: 50);
+                item.rare = ItemRarityID.Blue;
+                item.UseSound = SoundID.Item5;
+                item.autoReuse = true;
+                item.shoot = ProjectileID.WoodenArrowFriendly;
+                item.shootSpeed = 8f;
+                item.useAmmo = AmmoID.Arrow;
+            }
+            // Недоступные маски (гоблина, огра) и шапка гоблина-подрывника
+            else if (item.type is ItemID.GoblinMask or ItemID.OgreMask or ItemID.GoblinBomberCap)
+            {
+                item.width = 22;
+                item.height = 22;
+                item.vanity = true;
+                item.rare = ItemRarityID.Blue;
+                item.value = Item.sellPrice(silver: 75);
+            }
+            // Рюкзак с динамитом кобольда
+            else if (item.type == ItemID.KoboldDynamiteBackpack)
+            {
+                item.width = 24;
+                item.height = 28;
+                item.vanity = true;
+                item.rare = ItemRarityID.Blue;
+                item.value = Item.sellPrice(silver: 50);
+            }
+            // Фазовый искривляющий отражатель (2881) — Марсианское безумие (пост-Голем)
+            else if (item.type == ItemID.PhasicWarpEjector)
+            {
+                item.damage = 84;
+                item.DamageType = DamageClass.Magic;
+                item.mana = 12;
+                item.width = 40;
+                item.height = 24;
+                item.useTime = 24;
+                item.useAnimation = 24;
+                item.useStyle = ItemUseStyleID.Shoot;
+                item.noMelee = true;
+                item.knockBack = 5f;
+                item.value = Item.sellPrice(gold: 10);
+                item.rare = ItemRarityID.Yellow;
+                item.UseSound = SoundID.Item91;
+                item.autoReuse = true;
+                item.shoot = ProjectileID.PhasicWarpDisc;
+                item.shootSpeed = 16f;
+            }
+
+            if (item.type < ItemID.Count)
+            {
+                string internalName = ItemID.Search.GetName(item.type);
+                string locKey = $"Mods.hiddencontent.ItemNames.{internalName}";
+                if (Language.Exists(locKey))
+                {
+                    item.SetNameOverride(Language.GetTextValue(locKey));
+                }
+            }
+        }
+
+        public override bool CanRightClick(Item item)
+        {
+            if (item.type is ItemID.CultistBossBag or ItemID.BossBagDarkMage or ItemID.BossBagOgre)
+                return true;
+
+            return base.CanRightClick(item);
+        }
+
+        public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
+        {
+            if (item.type == ItemID.CultistBossBag)
+            {
+                // 1 из 7 (~14.29%) шанс на маску Культиста-лунатика
+                itemLoot.Add(ItemDropRule.Common(ItemID.BossMaskCultist, 7));
+                // 100% шанс на 25 золотых монет
+                itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 1, 25, 25));
+            }
+            else if (item.type == ItemID.BossBagDarkMage)
+            {
+                itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 1, 5, 5));
+                itemLoot.Add(ItemDropRule.Common(ItemID.BossMaskDarkMage, 7));
+                itemLoot.Add(ItemDropRule.OneFromOptions(1,
+                    ItemID.DD2PetGato,
+                    ItemID.DD2PetDragon,
+                    ItemID.SquireShield,
+                    ItemID.ApprenticeScarf,
+                    ItemID.WarTable));
+            }
+            else if (item.type == ItemID.BossBagOgre)
+            {
+                itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 1, 10, 10));
+                itemLoot.Add(ItemDropRule.Common(ItemID.BossMaskOgre, 7));
+                itemLoot.Add(ItemDropRule.OneFromOptions(1,
+                    ItemID.DD2SquireDemonSword,
+                    ItemID.MonkStaffT1,
+                    ItemID.MonkStaffT2,
+                    ItemID.DD2PhoenixBow,
+                    ItemID.BookStaff,
+                    ItemID.HuntressBuckler,
+                    ItemID.MonkBelt,
+                    ItemID.DD2PetGhost));
+            }
+        }
+
+        public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
+        {
+            if (item.type == ItemID.PhasicWarpEjector)
+            {
+                tooltips.Add(new TooltipLine(Mod, "PhasicWarpTooltip", Language.GetTextValue("Mods.hiddencontent.Tooltips.PhasicWarpEjector")));
+                return;
+            }
+
+            string targetKey = item.type switch
+            {
+                ItemID.BlueCultistFighterBanner => "Mods.hiddencontent.BannerTargets.BlueCultistFighter",
+                ItemID.WhiteCultistArcherBanner => "Mods.hiddencontent.BannerTargets.WhiteCultistArcher",
+                ItemID.WhiteCultistCasterBanner => "Mods.hiddencontent.BannerTargets.WhiteCultistCaster",
+                ItemID.WhiteCultistFighterBanner => "Mods.hiddencontent.BannerTargets.WhiteCultistFighter",
+                ItemID.SeveredHandBanner => "Mods.hiddencontent.BannerTargets.SeveredHand",
+                ItemID.PoisonousSporeBanner => "Mods.hiddencontent.BannerTargets.PoisonousSpore",
+                _ => null
+            };
+
+            if (targetKey == null) return;
+
+            string targetName = Language.GetTextValue(targetKey);
+            for (int i = 0; i < tooltips.Count; i++)
+            {
+                if (tooltips[i].Name.StartsWith("Tooltip") &&
+                    (tooltips[i].Text.Contains("None") || tooltips[i].Text.Contains("Нет")))
+                {
+                    tooltips[i].Text = Language.GetTextValue("Mods.hiddencontent.Tooltips.BannerBonus", targetName);
+                    return;
+                }
+            }
+        }
+
+        public override bool CanReforge(Item item)
+        {
+            if (item.type is ItemID.CultistBossBag or ItemID.BossBagDarkMage or ItemID.BossBagOgre)
+                return false;
+
+            return true;
+        }
+
+        public override bool? PrefixChance(Item item, int pre, UnifiedRandom rand)
+        {
+            if (item.type is ItemID.CultistBossBag or ItemID.BossBagDarkMage or ItemID.BossBagOgre)
+                return false;
+
+            return true;
+        }
+    }
+
+    public class RestoredContentGlobalProjectile : GlobalProjectile
+    {
+        private const int MaxPhaseWarps = 3;
+
+        public override bool AppliesToEntity(Projectile entity, bool lateInstantiation)
+            => entity.type is ProjectileID.PhasicWarpDisc or ProjectileID.FirstFractal;
+
+        public override void SetDefaults(Projectile projectile)
+        {
+            if (projectile.type == ProjectileID.PhasicWarpDisc)
+            {
+                projectile.width = 30;
+                projectile.height = 30;
+                projectile.friendly = true;
+                projectile.hostile = false;
+                projectile.DamageType = DamageClass.Magic;
+                projectile.penetrate = MaxPhaseWarps + 1; // 1 первичный удар + 3 фазовых скачка
+                projectile.timeLeft = 180;
+                projectile.tileCollide = false; // Проходит сквозь блоки
+                projectile.ignoreWater = true;
+                projectile.aiStyle = -1;
+                projectile.usesLocalNPCImmunity = true;
+                projectile.localNPCHitCooldown = 12;
+            }
+        }
+
+        public override void OnSpawn(Projectile projectile, IEntitySource source)
+        {
+            if (projectile.type == ProjectileID.FirstFractal && projectile.owner == Main.myPlayer)
+            {
+                projectile.netUpdate = true;
+            }
+        }
+
+        public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            if (projectile.type == ProjectileID.FirstFractal)
+            {
+                binaryWriter.Write(projectile.localAI[0]);
+                binaryWriter.Write(projectile.localAI[1]);
+                binaryWriter.Write(projectile.rotation);
+                binaryWriter.Write((sbyte)projectile.spriteDirection);
+            }
+        }
+
+        public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
+        {
+            if (projectile.type == ProjectileID.FirstFractal)
+            {
+                projectile.localAI[0] = binaryReader.ReadSingle();
+                projectile.localAI[1] = binaryReader.ReadSingle();
+                projectile.rotation = binaryReader.ReadSingle();
+                projectile.spriteDirection = binaryReader.ReadSByte();
+            }
+        }
+
+        public override void AI(Projectile projectile)
+        {
+            // Мультиплеерный фикс для Первого фрактала: форсируем синк первых тиков инициализации
+            if (projectile.type == ProjectileID.FirstFractal)
+            {
+                if (projectile.owner == Main.myPlayer && projectile.ai[0] <= 2f)
+                {
+                    projectile.netUpdate = true;
+                }
+                return;
+            }
+
+            if (projectile.type == ProjectileID.PhasicWarpDisc)
+            {
+                RunPhasicWarpDiscAI(projectile);
+            }
+        }
+
+        public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (projectile.type != ProjectileID.PhasicWarpDisc)
+                return;
+
+            // В мультиплеере расчёт телепортации делает только владелец снаряда, затем синхронизирует через netUpdate
+            if (projectile.owner == Main.myPlayer && projectile.ai[1] < MaxPhaseWarps && projectile.penetrate > 1)
+            {
+                PerformPhaseWarp(projectile, preferredExcludeNpc: target.whoAmI);
+            }
+        }
+
+        public override void OnKill(Projectile projectile, int timeLeft)
+        {
+            if (projectile.type == ProjectileID.PhasicWarpDisc && Main.netMode != NetmodeID.Server)
+            {
+                SpawnWarpBurst(projectile.Center, 16);
+            }
+        }
+
+        private static void RunPhasicWarpDiscAI(Projectile projectile)
+        {
+            // Синхронизированный визуальный и звуковой эффект телепорта на всех клиентах
+            if (projectile.localAI[1] != projectile.ai[1])
+            {
+                projectile.localAI[1] = projectile.ai[1];
+                if (Main.netMode != NetmodeID.Server)
+                {
+                    SpawnWarpBurst(projectile.Center, 14);
+                    SoundEngine.PlaySound(SoundID.Item8 with { Volume = 0.7f, Pitch = 0.35f }, projectile.Center);
+                }
+            }
+
+            // Вращение и марсианское свечение
+            projectile.rotation += 0.38f * (projectile.velocity.X >= 0 ? 1f : -1f);
+            Lighting.AddLight(projectile.Center, 0.15f, 0.75f, 0.95f);
+
+            // Фазовый шлейф из частиц (только на клиентах)
+            if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(2))
+            {
+                int dustType = Main.rand.NextBool(3) ? DustID.ShadowbeamStaff : DustID.Electric;
+                Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, dustType, 0f, 0f, 100, default, 0.95f);
+                d.noGravity = true;
+                d.velocity *= 0.25f;
+            }
+
+            // Таймер до авто-варпа, если диск летит мимо врагов
+            projectile.ai[0]++;
+            if (projectile.ai[0] >= 28f && projectile.owner == Main.myPlayer)
+            {
+                if (projectile.ai[1] < MaxPhaseWarps)
+                {
+                    if (!PerformPhaseWarp(projectile, preferredExcludeNpc: -1))
+                    {
+                        // Врагов рядом нет — возвращаемся к игроку как фазовый бумеранг
+                        ReturnToOwner(projectile);
+                    }
+                }
+                else
+                {
+                    ReturnToOwner(projectile);
+                }
+            }
+        }
+
+        private static bool PerformPhaseWarp(Projectile projectile, int preferredExcludeNpc)
+        {
+            NPC target = FindNearestTarget(projectile.Center, 560f, preferredExcludeNpc);
+
+            // Если других врагов рядом нет (например, соло-босс), бьём того же самого с обратной стороны
+            if (target == null && preferredExcludeNpc >= 0 && preferredExcludeNpc < Main.maxNPCs)
+            {
+                NPC same = Main.npc[preferredExcludeNpc];
+                if (same.active && same.CanBeChasedBy())
+                {
+                    target = same;
+                }
+            }
+
+            if (target == null)
+                return false;
+
+            if (Main.netMode != NetmodeID.Server)
+            {
+                SpawnWarpBurst(projectile.Center, 10);
+            }
+
+            // Появляемся за спиной цели (или с противоположного случайного угла) и пробиваем её насквозь
+            float behindAngle = target.velocity.LengthSquared() > 0.25f
+                ? target.velocity.ToRotation() + MathHelper.Pi + Main.rand.NextFloat(-0.45f, 0.45f)
+                : Main.rand.NextFloat(MathHelper.TwoPi);
+
+            Vector2 warpOffset = behindAngle.ToRotationVector2() * 125f;
+            projectile.Center = target.Center + warpOffset;
+
+            Vector2 dashDir = (target.Center - projectile.Center).SafeNormalize(Vector2.UnitX);
+            projectile.velocity = dashDir * 19f;
+
+            projectile.ai[0] = 0f;
+            projectile.ai[1]++;
+            projectile.netUpdate = true;
+            return true;
+        }
+
+        private static void ReturnToOwner(Projectile projectile)
+        {
+            Player owner = Main.player[projectile.owner];
+            if (!owner.active || owner.dead)
+            {
+                projectile.Kill();
+                return;
+            }
+
+            Vector2 toOwner = owner.Center - projectile.Center;
+            float dist = toOwner.Length();
+            if (dist < 28f)
+            {
+                projectile.Kill();
+                return;
+            }
+
+            Vector2 desiredVelocity = toOwner.SafeNormalize(Vector2.UnitX) * 20f;
+            projectile.velocity = Vector2.Lerp(projectile.velocity, desiredVelocity, 0.18f);
+        }
+
+        private static NPC FindNearestTarget(Vector2 origin, float maxRange, int excludeNpcIndex)
+        {
+            NPC closest = null;
+            float bestDistSq = maxRange * maxRange;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                if (i == excludeNpcIndex)
+                    continue;
+
+                NPC npc = Main.npc[i];
+                if (!npc.active || !npc.CanBeChasedBy())
+                    continue;
+
+                float distSq = Vector2.DistanceSquared(origin, npc.Center);
+                if (distSq < bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    closest = npc;
+                }
+            }
+
+            return closest;
+        }
+
+        private static void SpawnWarpBurst(Vector2 center, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 vel = Main.rand.NextVector2CircularEdge(4.5f, 4.5f) * Main.rand.NextFloat(0.6f, 1.3f);
+                int dustType = i % 3 == 0 ? DustID.ShadowbeamStaff : DustID.Electric;
+                Dust d = Dust.NewDustPerfect(center, dustType, vel, 100, default, 1.25f);
+                d.noGravity = true;
+            }
+        }
+    }
+    public class ZapinatorDropGlobalNPC : GlobalNPC
+    {
+        public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
+        {
+            if (npc.type == NPCID.Plantera)
+            {
+                // В классике падает напрямую с босса (1/80 = 1.25%)
+                npcLoot.Add(ItemDropRule.ByCondition(
+                    new Conditions.NotExpert(),
+                    ModContent.ItemType<Zapinator>(),
+                    80
+                ));
+            }
+        }
+    }
+
+    public class ZapinatorBagGlobalItem : GlobalItem
+    {
+        public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
+        {
+            if (item.type == ItemID.PlanteraBossBag)
+            {
+                // В эксперте/мастере падает из мешка Плантеры (1/80 = 1.25%)
+                itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Zapinator>(), 80));
+            }
+        }
+    }
+}

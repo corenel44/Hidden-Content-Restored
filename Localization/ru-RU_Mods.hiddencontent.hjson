@@ -1,0 +1,264 @@
+UI: {
+	Title: Скрытый контент
+	EmptyCategory: Скоро появится...
+
+	Categories: {
+		Unobtainable: Недоступные
+		Unimplemented: Нереализованные
+		Removed: Удалённые
+	}
+}
+
+Tooltips: {
+	PhasicWarpEjector: Запускает фазовый диск, который телепортируется за спину врагам
+	BannerBonus: Ближайшие игроки получают бонус против: {0}
+}
+
+BannerTargets: {
+	BlueCultistFighter: Синий культист-воин
+	WhiteCultistArcher: Белый культист-лучник
+	WhiteCultistCaster: Белый культист-маг
+	WhiteCultistFighter: Белый культист-воин
+	SeveredHand: Оторванная рука
+	PoisonousSpore: Ядовитая спора
+}
+
+ItemNames: {
+	FirstFractal: Первый фрактал
+	BossBagDarkMage: Мешок с сокровищами (Тёмный маг)
+	BossBagOgre: Мешок с сокровищами (Огр)
+	EtherianJavelin: Этерийское метательное копьё
+	BoringBow: Скучный лук
+	GoblinMask: Маска гоблина
+	OgreMask: Маска огра
+	GoblinBomberCap: Шапка гоблина-подрывника
+	KoboldDynamiteBackpack: Рюкзак с динамитом кобольда
+}
+
+Items: {
+	SoulScythe: {
+		DisplayName: Коса душ
+		Tooltip: ""
+	}
+
+	Scythe: {
+		DisplayName: Коса
+		Tooltip: ""
+	}
+
+	EggCannon: {
+		DisplayName: Яйцепушка
+		Tooltip: Чтобы убить гоблина, нужно разбить пару яиц
+	}
+
+	Icemourne: {
+		DisplayName: Ледяная скорбь
+		Tooltip: ""
+	}
+
+	VulcanBolt: {
+		DisplayName: Вулканический болт
+		Tooltip: ""
+	}
+
+	VulcanRepeater: {
+		DisplayName: Вулканический арбалет
+		Tooltip: Превращает все стрелы в вулканические болты
+	}
+
+	RomanCandle: {
+		DisplayName: Римская свеча
+		Tooltip: ""
+	}
+
+	HeartArrow: {
+		DisplayName: Любовная стрела
+		Tooltip: Легендарные стрелы самого Купидона, могут оглушить врагов
+	}
+
+	Sharanga: {
+		DisplayName: Шаранга
+		Tooltip: Превращает выпущенную стрелу в спектральную
+	}
+
+	SpectralArrow: {
+		DisplayName: Спектральная стрела
+		Tooltip: Испускает слабое свечение, способна нанести дебафф Проклятое инферно
+	}
+
+	Tonbogiri: {
+		DisplayName: Тонбогири
+		Tooltip: Легендарное японское копьё, покрытое ядом.
+	}
+
+	Tizona: {
+		DisplayName: Тизона
+		Tooltip: Может вызвать кровотечение.
+	}
+
+	HolyHandGrenade: {
+		DisplayName: Святая ручная граната
+		Tooltip: Избранное Господом оружие.
+	}
+
+	Zapinator: {
+		DisplayName: Запинатор
+		Tooltip: ""
+	}
+
+	SoulOfBlight: {
+		DisplayName: Эссенция гибели
+		Tooltip: Эссенция зараженных существ
+	}
+
+	DragonMask: {
+		DisplayName: Маска дракона
+		Tooltip:
+			'''
+			Увеличивает урон и скорость ближнего боя на 15%
+			Увеличивает шанс крит. удара в ближнем бою на 5%
+			'''
+		SetBonus: Увеличивает скорость ближнего боя и передвижения на 21%
+	}
+
+	DragonBreastplate: {
+		DisplayName: Драконий нагрудник
+		Tooltip:
+			'''
+			Увеличивает урон ближнего боя на 5%
+			Увеличивает шанс крит. удара в ближнем бою на 10%
+			'''
+	}
+
+	DragonGreaves: {
+		DisplayName: Драконьи поножи
+		Tooltip:
+			'''
+			Увеличивает скорость ближнего боя на 2%
+			Увеличивает скорость передвижения на 14%
+			'''
+	}
+
+	TitanHelmet: {
+		DisplayName: Шлем титана
+		Tooltip:
+			'''
+			Увеличивает урон дальнего боя на 15%
+			5% шанс не потратить боеприпасы
+			Увеличивает шанс крит. удара в дальнем бою на 10%
+			'''
+		SetBonus: 28% шанс не потратить боеприпасы
+	}
+
+	TitanMail: {
+		DisplayName: Кольчуга титана
+		Tooltip:
+			'''
+			Увеличивает урон дальнего боя на 5%
+			5% шанс не потратить боеприпасы
+			Увеличивает шанс крит. удара в дальнем бою на 10%
+			'''
+	}
+
+	TitanLeggings: {
+		DisplayName: Поножи титана
+		Tooltip:
+			'''
+			Увеличивает скорость передвижения и урон дальнего боя на 10%
+			10% шанс не потратить боеприпасы
+			'''
+	}
+
+	SpectralHeadgear: {
+		DisplayName: Призрачный головной убор
+		Tooltip:
+			'''
+			Увеличивает максимальный запас маны на 120
+			Увеличивает магический урон и шанс крит. удара на 15%
+			'''
+		SetBonus: Уменьшает расход маны на 23%
+	}
+
+	SpectralArmor: {
+		DisplayName: Призрачная броня
+		Tooltip:
+			'''
+			Увеличивает магический урон на 5%
+			Уменьшает расход маны на 10%
+			Увеличивает шанс магического крит. удара на 10%
+			'''
+	}
+
+	SpectralSubligar: {
+		DisplayName: Призрачные поножи
+		Tooltip:
+			'''
+			Увеличивает скорость передвижения и магический урон на 10%
+			Увеличивает максимальный запас маны на 30
+			'''
+	}
+
+	GeorgesHat: {
+		DisplayName: Шляпа Джорджа
+		Tooltip: "'О божечки!'"
+	}
+
+	GeorgesTuxedoShirt: {
+		DisplayName: Смокинг Джорджа
+		Tooltip: "'О божечки!'"
+	}
+
+	GeorgesTuxedoPants: {
+		DisplayName: Брюки от смокинга Джорджа
+		Tooltip: "'О божечки!'"
+	}
+
+	FabulousRibbon: {
+		DisplayName: Потрясающий бант
+		Tooltip: Позволяет летать и медленно падать
+	}
+
+	FabulousDress: {
+		DisplayName: Потрясающее платье
+		Tooltip: ""
+	}
+
+	FabulousSlippers: {
+		DisplayName: Потрясающие туфельки
+		Tooltip: ""
+	}
+
+	Conditions.FemalePlayer: Женский персонаж
+}
+
+Conditions.MalePlayer: За мужского персонажа
+
+Configs: {
+	HiddenContentConfig: {
+		DisplayName: Настройки Hidden Content
+		Headers.UI: "[i:4722] Интерфейс"
+
+		ShowModMenu: {
+			Label: "[i:3611] Показывать меню скрытых предметов"
+			Tooltip: Включает или скрывает панель со скрытыми и удалёнными предметами при открытии инвентаря.
+		}
+	}
+}
+
+Projectiles: {
+	// EtherianJavelinProjectile.DisplayName: Etherian Javelin Projectile
+	// EggCannonProjectile.DisplayName: Egg Cannon Projectile
+	// VulcanBoltProjectile.DisplayName: Vulcan Bolt Projectile
+	// HeartArrowProjectile.DisplayName: Heart Arrow Projectile
+	// SpectralArrowProjectile.DisplayName: Spectral Arrow Projectile
+	// HolyHandGrenadeProjectile.DisplayName: Holy Hand Grenade Projectile
+	// TonbogiriProjectile.DisplayName: Tonbogiri Projectile
+	// ZapinatorProjectile.DisplayName: Zapinator Projectile
+}
+
+Buffs: {
+	HeartStunned: {
+		// DisplayName: Heart Stunned
+		// Description: Mods.hiddencontent.Buffs.HeartStunned.Description
+	}
+}

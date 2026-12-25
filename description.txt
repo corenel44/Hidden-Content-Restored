@@ -1,0 +1,7 @@
+Hidden Content Restored is a mod that restores unobtainable, unfinished, and removed items left in Terraria's game files.
+
+Features:
+- Unlocks unobtainable items like the First Fractal, Etherian Javelin, Luminite axes/hamaxes/chainsaws, and hidden boss treasure bags (Lunatic Cultist, Ogre, Dark Mage).
+- Restores unfinished content including the Phasic Warp Ejector and its projectile.
+- Adds removed/unused banners for enemies like the Cultist Devote, Cultist Archer, Skeletron Hand, and Fungi Spore.
+- Adds an in-game panel/menu to view and browse all restored items by category (Unobtainable, Unimplemented, Removed).

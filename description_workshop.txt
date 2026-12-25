@@ -1,0 +1,34 @@
+[h1]Hidden Content Restored[/h1]
+A mod for Terraria (tModLoader) that restores unobtainable, unimplemented, and removed items left in the game's files and legacy versions.
+
+[quote][b]Note:[/b] version [i]v0.2[/i] is in active development. Balance and mechanics may change in future updates.[/quote]
+
+[h2]Features[/h2]
+Browse and use restored items directly from the in-game panel:
+[list]
+[*][b]Unobtainable items[/b] - unlocks items such as [i]First Fractal[/i], luminite axes/hammers/chainsaws, and hidden treasure bags.
+[*][b]Unimplemented content[/b] - placeholder items that formally exist in the game but lack mechanics or stats, implemented with a focus on lore.
+[*][b]Removed content[/b] - restores removed items from old-gen console and mobile versions (including George's set, Fabulous set, Egg Cannon, Holy Hand Grenade, Heart Arrow, Icemourne, and more).
+[*][b]Convenient in-game panel[/b] - toggleable interface with tabs by category: [b]Unobtainable[/b], [b]Unimplemented[/b], and [b]Removed[/b].
+[*][b]Mod Config[/b] - customize mod settings to your liking.
+[*][b]Multiplayer synchronization[/b] - item and projectile behavior is properly synced over the network.
+[/list]
+
+[h2]Changelog (v0.2)[/h2]
+[list]
+[*]Added the first wave of [b]removed items[/b] (weapons, ammo, and vanity sets from Old-Gen / 3DS / Mobile).
+[*]Added [b]mod configuration[/b].
+[*]Various bug fixes and stability improvements.
+[/list]
+
+[h2]Planned[/h2]
+[list]
+[*]Restoration of even more removed items and armor
+[*]More bug fixes and balance tweaks
+[*]Adding unobtainable items from 1.4.5+
+[*]Possible addition of a separate panel for removed mobs
+[/list]
+
+[hr][/hr]
+[b][url=https://github.com/corenel44/Hidden-Content-Restored/]Github[/url][/b]
+[b]My other mod:[/b] [url=https://github.com/corenel44/Overpressure/]Overpressure[/url]

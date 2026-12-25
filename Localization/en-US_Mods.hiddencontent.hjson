@@ -1,0 +1,264 @@
+UI: {
+	Title: Hidden Content
+	EmptyCategory: Coming soon...
+
+	Categories: {
+		Unobtainable: Unobtainable
+		Unimplemented: Unimplemented
+		Removed: Removed
+	}
+}
+
+Tooltips: {
+	PhasicWarpEjector: Fires a phase disc that teleports behind enemies
+	BannerBonus: Nearby players get a bonus against: {0}
+}
+
+BannerTargets: {
+	BlueCultistFighter: Blue Cultist Fighter
+	WhiteCultistArcher: White Cultist Archer
+	WhiteCultistCaster: White Cultist Caster
+	WhiteCultistFighter: White Cultist Fighter
+	SeveredHand: Severed Hand
+	PoisonousSpore: Poisonous Spore
+}
+
+ItemNames: {
+	FirstFractal: First Fractal
+	BossBagDarkMage: Treasure Bag (Dark Mage)
+	BossBagOgre: Treasure Bag (Ogre)
+	EtherianJavelin: Etherian Javelin
+	BoringBow: Boring Bow
+	GoblinMask: Goblin Mask
+	OgreMask: Ogre Mask
+	GoblinBomberCap: Goblin Bomber Cap
+	KoboldDynamiteBackpack: Kobold Dynamite Backpack
+}
+
+Items: {
+	SoulScythe: {
+		DisplayName: Soul Scythe
+		Tooltip: ""
+	}
+
+	Scythe: {
+		DisplayName: Scythe
+		Tooltip: ""
+	}
+
+	EggCannon: {
+		DisplayName: Egg Cannon
+		Tooltip: To kill a goblin, you gotta break a few eggs
+	}
+
+	Icemourne: {
+		DisplayName: Icemourne
+		Tooltip: ""
+	}
+
+	VulcanBolt: {
+		DisplayName: Vulcan Bolt
+		Tooltip: ""
+	}
+
+	VulcanRepeater: {
+		DisplayName: Vulcan Repeater
+		Tooltip: Transforms all arrows into vulcan bolts
+	}
+
+	RomanCandle: {
+		DisplayName: Roman Candle
+		Tooltip: ""
+	}
+
+	HeartArrow: {
+		DisplayName: Heart Arrow
+		Tooltip: Legendary arrows of Cupid himself, can stun enemies
+	}
+
+	Sharanga: {
+		DisplayName: Sharanga
+		Tooltip: Transforms fired arrow into a spectral arrow
+	}
+
+	SpectralArrow: {
+		DisplayName: Spectral Arrow
+		Tooltip: Gives off a faint glow, can inflict Cursed Inferno debuff
+	}
+
+	Tonbogiri: {
+		DisplayName: Tonbogiri
+		Tooltip: A legendary Japanese spear covered in poison.
+	}
+
+	Tizona: {
+		DisplayName: Tizona
+		Tooltip: Can cause Bleeding.
+	}
+
+	HolyHandGrenade: {
+		DisplayName: Holy Hand Grenade
+		Tooltip: The Lord's chosen weapon.
+	}
+
+	Zapinator: {
+		DisplayName: Zapinator
+		Tooltip: ""
+	}
+
+	SoulOfBlight: {
+		DisplayName: Soul of Blight
+		Tooltip: The essence of infected creatures'
+	}
+
+	DragonMask: {
+		DisplayName: Dragon Mask
+		Tooltip:
+			'''
+			15% increased melee damage and speed
+			5% increased melee critical strike chance
+			'''
+		SetBonus: 21% increased melee and movement speed
+	}
+
+	DragonBreastplate: {
+		DisplayName: Dragon Breastplate
+		Tooltip:
+			'''
+			5% increased melee damage
+			10% increased melee critical strike chance
+			'''
+	}
+
+	DragonGreaves: {
+		DisplayName: Dragon Greaves
+		Tooltip:
+			'''
+			2% increased melee speed
+			14% increased movement speed
+			'''
+	}
+
+	TitanHelmet: {
+		DisplayName: Titan Helmet
+		Tooltip:
+			'''
+			15% increased ranged damage
+			5% chance to not consume ammo
+			10% increased ranged critical strike chance
+			'''
+		SetBonus: 28% chance to not consume ammo
+	}
+
+	TitanMail: {
+		DisplayName: Titan Mail
+		Tooltip:
+			'''
+			5% increased ranged damage
+			5% chance to not consume ammo
+			10% increased ranged critical strike chance
+			'''
+	}
+
+	TitanLeggings: {
+		DisplayName: Titan Leggings
+		Tooltip:
+			'''
+			10% increased movement speed and ranged damage
+			10% chance to not consume ammo
+			'''
+	}
+
+	SpectralHeadgear: {
+		DisplayName: Spectral Headgear
+		Tooltip:
+			'''
+			Increases maximum mana by 120
+			15% increased magic damage and critical strike chance
+			'''
+		SetBonus: 23% reduced mana usage
+	}
+
+	SpectralArmor: {
+		DisplayName: Spectral Armor
+		Tooltip:
+			'''
+			5% increased magic damage
+			10% reduced mana usage
+			10% increased magic critical strike chance
+			'''
+	}
+
+	SpectralSubligar: {
+		DisplayName: Spectral Subligar
+		Tooltip:
+			'''
+			10% increased movement speed and magic damage
+			Increases maximum mana by 30
+			'''
+	}
+
+	GeorgesHat: {
+		DisplayName: George's Hat
+		Tooltip: "'Oh myyy!'"
+	}
+
+	GeorgesTuxedoShirt: {
+		DisplayName: George's Tuxedo Shirt
+		Tooltip: "'Oh myyy!'"
+	}
+
+	GeorgesTuxedoPants: {
+		DisplayName: George's Tuxedo Pants
+		Tooltip: "'Oh myyy!'"
+	}
+
+	FabulousRibbon: {
+		DisplayName: Fabulous Ribbon
+		Tooltip: Allows flight and slow fall
+	}
+
+	FabulousDress: {
+		DisplayName: Fabulous Dress
+		Tooltip: ""
+	}
+
+	FabulousSlippers: {
+		DisplayName: Fabulous Slippers
+		Tooltip: ""
+	}
+
+	Conditions.FemalePlayer: Player is female
+}
+
+Conditions.MalePlayer: Played as a male character
+
+Configs: {
+	HiddenContentConfig: {
+		DisplayName: Hidden Content Settings
+		Headers.UI: "[i:4722] Interface"
+
+		ShowModMenu: {
+			Label: "[i:3611] Show Hidden Items Menu"
+			Tooltip: Shows or hides the hidden and removed items panel when the inventory is open.
+		}
+	}
+}
+
+Projectiles: {
+	EtherianJavelinProjectile.DisplayName: Etherian Javelin Projectile
+	EggCannonProjectile.DisplayName: Egg Cannon Projectile
+	VulcanBoltProjectile.DisplayName: Vulcan Bolt Projectile
+	HeartArrowProjectile.DisplayName: Heart Arrow Projectile
+	SpectralArrowProjectile.DisplayName: Spectral Arrow Projectile
+	HolyHandGrenadeProjectile.DisplayName: Holy Hand Grenade Projectile
+	TonbogiriProjectile.DisplayName: Tonbogiri Projectile
+	ZapinatorProjectile.DisplayName: Zapinator Projectile
+}
+
+Buffs: {
+	HeartStunned: {
+		DisplayName: Heart Stunned
+		Description: Mods.hiddencontent.Buffs.HeartStunned.Description
+	}
+}
