@@ -1,0 +1,23 @@
+# Сборка C# и tModLoader
+bin/
+obj/
+*.tmod
+*.dll
+*.pdb
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+Properties/launchSettings.json
+
+# Системный мусор и бэкапы
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.bak
+*.tmp
+*.log
