@@ -33,6 +33,7 @@ ItemNames: {
 	OgreMask: Ogre Mask
 	GoblinBomberCap: Goblin Bomber Cap
 	KoboldDynamiteBackpack: Kobold Dynamite Backpack
+	ColorOnlyDye: Color Only Dye
 }
 
 Items: {
@@ -229,6 +230,61 @@ Items: {
 	}
 
 	Conditions.FemalePlayer: Player is female
+
+	TrappedLockedGoldChest: {
+		DisplayName: Trapped Locked Gold Chest
+		Tooltip: ""
+	}
+
+	TrappedLockedShadowChest: {
+		DisplayName: Trapped Locked Shadow Chest
+		Tooltip: ""
+	}
+
+	TrappedBarrel: {
+		DisplayName: Trapped Barrel
+		Tooltip: ""
+	}
+
+	TrappedTrashCan: {
+		DisplayName: Trapped Trash Can
+		Tooltip: ""
+	}
+
+	TrappedLockedJungleChest: {
+		DisplayName: Trapped Locked Jungle Chest
+		Tooltip: ""
+	}
+
+	TrappedLockedCorruptionChest: {
+		DisplayName: Trapped Locked Corruption Chest
+		Tooltip: ""
+	}
+
+	TrappedLockedCrimsonChest: {
+		DisplayName: Trapped Locked Crimson Chest
+		Tooltip: ""
+	}
+
+	TrappedLockedHallowedChest: {
+		DisplayName: Trapped Locked Hallowed Chest
+		Tooltip: ""
+	}
+
+	TrappedLockedIceChest: {
+		DisplayName: Trapped Locked Ice Chest
+		Tooltip: ""
+	}
+
+	TrappedDeadMansChest: {
+		DisplayName: Trapped Dead Man's Chest
+		Tooltip: ""
+	}
+
+	TrappedLockedDesertChest: {
+		DisplayName: Trapped Locked Desert Chest
+		Tooltip: ""
+	}
 }
 
 Conditions.MalePlayer: Played as a male character

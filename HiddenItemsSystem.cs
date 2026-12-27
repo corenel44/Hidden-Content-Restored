@@ -32,6 +32,7 @@ namespace hiddencontent
         public static readonly int[] UnobtainableItemIds =
         {
             ItemID.FirstFractal,
+            ItemID.SkeletonBow,
 
             // Vortex
             ItemID.VortexAxe,
@@ -65,12 +66,11 @@ namespace hiddencontent
             ItemID.PoisonousSporeBanner,
 
             // Прочие недоступные
-            ItemID.SkeletonBow,
+            ItemID.ColorOnlyDye,
             ItemID.BoneBlock
         };
 
-        // Нереализованные предметы (последовательность сохранена)
-        public static readonly int[] UnimplementedItemIds =
+        private static readonly int[] VanillaUnimplementedItemIds =
         {
             ItemID.BossBagDarkMage,
             ItemID.BossBagOgre,
@@ -83,6 +83,9 @@ namespace hiddencontent
             ItemID.KoboldDynamiteBackpack,
             ItemID.PhasicWarpEjector,
         };
+
+        // Нереализованные предметы (последовательность сохранена)
+        public static int[] UnimplementedItemIds { get; private set; } = VanillaUnimplementedItemIds;
 
         // Удалённые предметы
         public static int[] RemovedItemIds { get; private set; } = Array.Empty<int>();
@@ -167,6 +170,22 @@ namespace hiddencontent
 
         public override void SetStaticDefaults()
         {
+            var unimplemented = new List<int>(VanillaUnimplementedItemIds)
+            {
+                ModContent.ItemType<TrappedLockedGoldChest>(),
+                ModContent.ItemType<TrappedLockedShadowChest>(),
+                ModContent.ItemType<TrappedBarrel>(),
+                ModContent.ItemType<TrappedTrashCan>(),
+                ModContent.ItemType<TrappedLockedJungleChest>(),
+                ModContent.ItemType<TrappedLockedCorruptionChest>(),
+                ModContent.ItemType<TrappedLockedCrimsonChest>(),
+                ModContent.ItemType<TrappedLockedHallowedChest>(),
+                ModContent.ItemType<TrappedLockedIceChest>(),
+                ModContent.ItemType<TrappedDeadMansChest>(),
+                ModContent.ItemType<TrappedLockedDesertChest>(),
+            };
+            UnimplementedItemIds = unimplemented.ToArray();
+
             RemovedItemIds = new[]
             {
                 ModContent.ItemType<SoulScythe>(),
@@ -692,4 +711,152 @@ namespace hiddencontent
             }
         }
     }
+
+    // Нереализованные сундуки-ловушки (в ванилле существуют только как стили тайлов 441 и 468 без ItemID)
+    public abstract class UnimplementedTrappedChestItem : ModItem
+    {
+        protected abstract int TileType { get; }
+        protected abstract int PlaceStyle { get; }
+        protected abstract int VanillaIconItemId { get; }
+
+        public override string Texture => $"Terraria/Images/Item_{VanillaIconItemId}";
+
+        public override void SetDefaults()
+        {
+            Item.DefaultToPlaceableTile(TileType, PlaceStyle);
+            Item.width = 26;
+            Item.height = 22;
+            Item.value = Item.sellPrice(silver: 1);
+            Item.rare = ItemRarityID.White;
+        }
+    }
+
+    public class TrappedLockedGoldChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 2;
+        protected override int VanillaIconItemId => ItemID.GoldChest;
+    }
+
+    public class TrappedLockedShadowChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 4;
+        protected override int VanillaIconItemId => ItemID.ShadowChest;
+    }
+
+    public class TrappedBarrel : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 5;
+        protected override int VanillaIconItemId => ItemID.Barrel;
+    }
+
+    public class TrappedTrashCan : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 6;
+        protected override int VanillaIconItemId => ItemID.TrashCan;
+    }
+
+    public class TrappedLockedJungleChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 23;
+        protected override int VanillaIconItemId => ItemID.JungleChest;
+    }
+
+    public class TrappedLockedCorruptionChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 24;
+        protected override int VanillaIconItemId => ItemID.CorruptionChest;
+    }
+
+    public class TrappedLockedCrimsonChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 25;
+        protected override int VanillaIconItemId => ItemID.CrimsonChest;
+    }
+
+    public class TrappedLockedHallowedChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 26;
+        protected override int VanillaIconItemId => ItemID.HallowedChest;
+    }
+
+    public class TrappedLockedIceChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers; // 441
+        protected override int PlaceStyle => 27;
+        protected override int VanillaIconItemId => ItemID.IceChest;
+    }
+
+    public class TrappedDeadMansChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers2; // 468
+        protected override int PlaceStyle => 4;
+        protected override int VanillaIconItemId => ItemID.DeadMansChest;
+    }
+
+    public class TrappedLockedDesertChest : UnimplementedTrappedChestItem
+    {
+        protected override int TileType => TileID.FakeContainers2; // 468
+        protected override int PlaceStyle => 13;
+        protected override int VanillaIconItemId => ItemID.DesertChest;
+    }
+
+    public class UnimplementedTrappedChestGlobalTile : GlobalTile
+    {
+        public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
+        {
+            if (fail || effectOnly || noItem || Main.netMode == NetmodeID.MultiplayerClient)
+                return;
+
+            if (type != TileID.FakeContainers && type != TileID.FakeContainers2)
+                return;
+
+            Tile tile = Main.tile[i, j];
+            if (tile.TileFrameX % 36 != 0 || tile.TileFrameY != 0)
+                return;
+
+            int style = tile.TileFrameX / 36;
+            int dropItem = 0;
+
+            if (type == TileID.FakeContainers)
+            {
+                dropItem = style switch
+                {
+                    2 => ModContent.ItemType<TrappedLockedGoldChest>(),
+                    4 => ModContent.ItemType<TrappedLockedShadowChest>(),
+                    5 => ModContent.ItemType<TrappedBarrel>(),
+                    6 => ModContent.ItemType<TrappedTrashCan>(),
+                    23 => ModContent.ItemType<TrappedLockedJungleChest>(),
+                    24 => ModContent.ItemType<TrappedLockedCorruptionChest>(),
+                    25 => ModContent.ItemType<TrappedLockedCrimsonChest>(),
+                    26 => ModContent.ItemType<TrappedLockedHallowedChest>(),
+                    27 => ModContent.ItemType<TrappedLockedIceChest>(),
+                    _ => 0
+                };
+            }
+            else if (type == TileID.FakeContainers2)
+            {
+                dropItem = style switch
+                {
+                    4 => ModContent.ItemType<TrappedDeadMansChest>(),
+                    13 => ModContent.ItemType<TrappedLockedDesertChest>(),
+                    _ => 0
+                };
+            }
+
+            if (dropItem > 0)
+            {
+                noItem = true;
+                Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 32, 32, dropItem);
+            }
+        }
+    }
 }
+

@@ -33,6 +33,7 @@ ItemNames: {
 	OgreMask: Маска огра
 	GoblinBomberCap: Шапка гоблина-подрывника
 	KoboldDynamiteBackpack: Рюкзак с динамитом кобольда
+	ColorOnlyDye: Краситель чистого цвета
 }
 
 Items: {
@@ -229,6 +230,61 @@ Items: {
 	}
 
 	Conditions.FemalePlayer: Женский персонаж
+
+	TrappedLockedGoldChest: {
+		DisplayName: Запертый золотой сундук-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedShadowChest: {
+		DisplayName: Запертый теневой сундук-ловушка
+		Tooltip: ""
+	}
+
+	TrappedBarrel: {
+		DisplayName: Бочка-ловушка
+		Tooltip: ""
+	}
+
+	TrappedTrashCan: {
+		DisplayName: Мусорный бак-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedJungleChest: {
+		DisplayName: Запертый сундук джунглей-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedCorruptionChest: {
+		DisplayName: Запертый сундук искажения-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedCrimsonChest: {
+		DisplayName: Запертый багряный сундук-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedHallowedChest: {
+		DisplayName: Запертый освящённый сундук-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedIceChest: {
+		DisplayName: Запертый ледяной сундук-ловушка
+		Tooltip: ""
+	}
+
+	TrappedDeadMansChest: {
+		DisplayName: Сундук мертвеца-ловушка
+		Tooltip: ""
+	}
+
+	TrappedLockedDesertChest: {
+		DisplayName: Запертый пустынный сундук-ловушка
+		Tooltip: ""
+	}
 }
 
 Conditions.MalePlayer: За мужского персонажа
