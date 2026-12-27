@@ -8,29 +8,35 @@
 
 A mod for Terraria (tModLoader) that restores unobtainable, unimplemented, and removed items left in the game's files and legacy versions.
 
-> **Note:** version `v0.2` is in active development. Balance and mechanics may change in future updates.
+> **Note:** version `v0.3` is in active development. Balance and mechanics may change in future updates.
 
 ## Features
 
 Browse and use restored items directly from the in-game panel:
 
-- **Unobtainable items** - unlocks items such as `First Fractal`, luminite axes/hammers/chainsaws, and hidden treasure bags.
-- **Unimplemented content** - placeholder items that formally exist in the game but lack mechanics or stats, implemented with a focus on lore.
-- **Removed content** - restores removed items from old-gen console and mobile versions (including George's set, Fabulous set, Egg Cannon, Holy Hand Grenade, Heart Arrow, Icemourne, and more).
-- **Convenient in-game panel** - toggleable interface with tabs by category: **Unobtainable**, **Unimplemented**, and **Removed**.
+- **Unobtainable items** - unlocks items such as `First Fractal`, luminite axes/hammers/chainsaws, hidden banners, and the Lunatic Cultist Treasure Bag.
+- **Unimplemented content** - placeholder items that formally exist in the game without mechanics or stats (including the `Phasic Warp Ejector`, Etherian gear, and trapped chests), implemented with a focus on lore.
+- **Removed content** - brings back cut items from old-gen console, 3DS, and mobile versions: armor (`Dragon`, `Titan`, `Spectral`), weapons (`Tizona`, `Tonbogiri`, `Zapinator`, `Icemourne`, `Holy Hand Grenade`, etc.), ammo, materials (`Soul of Blight`), and vanity sets (George's set, Fabulous set, Oktoberfest sets).
+- **Convenient in-game panel** - collapsible pixel-art interface with category tabs (**Unobtainable**, **Unimplemented**, **Removed**), subcategory sorting, and scrolling.
 - **Mod Config** - customize mod settings to your liking.
 - **Multiplayer synchronization** - item and projectile behavior is properly synced over the network.
 
-## What's New in v0.2
-- Added the first wave of **removed items** (weapons, ammo, and vanity sets from Old-Gen / 3DS / Mobile).
-- Added **mod configuration** to customize functionality.
-- Fixed several bugs and improved overall stability.
+## What's New in v0.3
+
+- Redesigned the in-game panel: added **subcategory sorting** (Weapons, Armor, Vanity, Tools, etc.) with item counters and a scrollbar.
+- Added removed armor sets (**Dragon**, **Titan**, and **Spectral**) and the **Soul of Blight** material.
+- Added **Oktoberfest** vanity sets (sold by the Clothier during the event).
+- Added the legacy **Zapinator** (drops from Plantera), as well as **Tizona** and **Tonbogiri**.
+- Various bug fixes and stability improvements.
 
 ## Planned
-- Restoration of even more removed items and armor
-- More bug fixes and balance tweaks
-- Adding unobtainable items from 1.4.5+
-- Possible addition of a separate panel for removed mobs
+
+- Restoration of even more removed items (accessories, consumables, pets, furniture)
+- Further bug fixes and balance tweaks
+- Adding unobtainable items from 1.4.5+ (such as the Imploder)
+- Adding a separate panel for removed mobs and linking restored items to them
+- A GitHub Wiki with full information on all mod content
+- Adding 2 modes - Official and Gameplay. Gameplay mode will hide the mod menu and rebalance item stats to fix balance issues
 
 ## Installation
 
@@ -48,6 +54,7 @@ Browse and use restored items directly from the in-game panel:
 ## Documentation & Bugs
 
 - Report a bug or suggest an idea: [Issues](../../issues)
+- Discord (RU only): [The Kernel](https://discord.gg/sXgtYp87q)
 
 ---
 - [Overpressure](https://github.com/corenel44/Overpressure/) - another mod created by me
