@@ -285,9 +285,43 @@ Items: {
 		DisplayName: Запертый пустынный сундук-ловушка
 		Tooltip: ""
 	}
+
+	AlpineHat: {
+		DisplayName: Альпийская шляпа
+		Tooltip: ""
+	}
+
+	Lederweste: {
+		DisplayName: Ледервесте
+		Tooltip: ""
+	}
+
+	Lederhosen: {
+		DisplayName: Ледерхозен
+		Tooltip: ""
+	}
+
+	OktoberLocks: {
+		DisplayName: Октобер-косы
+		Tooltip: ""
+	}
+
+	DirndlBlouse: {
+		DisplayName: Блузка дирндль
+		Tooltip: ""
+	}
+
+	DirndlSkirt: {
+		DisplayName: Юбка дирндль
+		Tooltip: ""
+	}
 }
 
-Conditions.MalePlayer: За мужского персонажа
+Conditions: {
+	MalePlayer: За мужского персонажа
+	// FemalePlayer: Mods.hiddencontent.Conditions.FemalePlayer
+	// Oktoberfest: Mods.hiddencontent.Conditions.Oktoberfest
+}
 
 Configs: {
 	HiddenContentConfig: {

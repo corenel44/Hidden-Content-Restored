@@ -218,6 +218,12 @@ namespace hiddencontent
                 ModContent.ItemType<FabulousRibbon>(),
                 ModContent.ItemType<FabulousDress>(),
                 ModContent.ItemType<FabulousSlippers>(),
+                ModContent.ItemType<AlpineHat>(),
+                ModContent.ItemType<Lederweste>(),
+                ModContent.ItemType<Lederhosen>(),
+                ModContent.ItemType<OktoberLocks>(),
+                ModContent.ItemType<DirndlBlouse>(),
+                ModContent.ItemType<DirndlSkirt>(),
             };
 
             RestoredItemIds = BuildAllRestoredItemIds();

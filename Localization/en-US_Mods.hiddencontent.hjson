@@ -285,9 +285,43 @@ Items: {
 		DisplayName: Trapped Locked Desert Chest
 		Tooltip: ""
 	}
+
+	AlpineHat: {
+		DisplayName: Alpine Hat
+		Tooltip: ""
+	}
+
+	Lederweste: {
+		DisplayName: Lederweste
+		Tooltip: ""
+	}
+
+	Lederhosen: {
+		DisplayName: Lederhosen
+		Tooltip: ""
+	}
+
+	OktoberLocks: {
+		DisplayName: Oktober Locks
+		Tooltip: ""
+	}
+
+	DirndlBlouse: {
+		DisplayName: Dirndl Blouse
+		Tooltip: ""
+	}
+
+	DirndlSkirt: {
+		DisplayName: Dirndl Skirt
+		Tooltip: ""
+	}
 }
 
-Conditions.MalePlayer: Played as a male character
+Conditions: {
+	MalePlayer: Played as a male character
+	FemalePlayer: Mods.hiddencontent.Conditions.FemalePlayer
+	Oktoberfest: Mods.hiddencontent.Conditions.Oktoberfest
+}
 
 Configs: {
 	HiddenContentConfig: {
