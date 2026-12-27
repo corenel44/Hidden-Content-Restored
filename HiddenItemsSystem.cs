@@ -127,6 +127,11 @@ namespace hiddencontent
             if (Main.dedServ) return;
 
             On_Player.ResetEffects += FixFirstFractalVisualClone;
+
+            EquipLoader.AddEquipTexture(Mod, "hiddencontent/Content/Items/Unimplemented/GoblinMask_Head", EquipType.Head, name: "GoblinMask");
+            EquipLoader.AddEquipTexture(Mod, "hiddencontent/Content/Items/Unimplemented/OgreMask_Head", EquipType.Head, name: "OgreMask");
+            EquipLoader.AddEquipTexture(Mod, "hiddencontent/Content/Items/Unimplemented/GoblinBomberCap_Head", EquipType.Head, name: "GoblinBomberCap");
+            EquipLoader.AddEquipTexture(Mod, "hiddencontent/Content/Items/Unimplemented/KoboldDynamiteBackpack_Back", EquipType.Back, name: "KoboldDynamiteBackpack");
         }
 
         public override void Unload()
@@ -280,15 +285,24 @@ namespace hiddencontent
                 item.vanity = true;
                 item.rare = ItemRarityID.Blue;
                 item.value = Item.sellPrice(silver: 75);
+
+                if (item.type == ItemID.GoblinMask)
+                    item.headSlot = EquipLoader.GetEquipSlot(Mod, "GoblinMask", EquipType.Head);
+                else if (item.type == ItemID.OgreMask)
+                    item.headSlot = EquipLoader.GetEquipSlot(Mod, "OgreMask", EquipType.Head);
+                else if (item.type == ItemID.GoblinBomberCap)
+                    item.headSlot = EquipLoader.GetEquipSlot(Mod, "GoblinBomberCap", EquipType.Head);
             }
             // Рюкзак с динамитом кобольда
             else if (item.type == ItemID.KoboldDynamiteBackpack)
             {
                 item.width = 24;
                 item.height = 28;
+                item.accessory = true;
                 item.vanity = true;
                 item.rare = ItemRarityID.Blue;
                 item.value = Item.sellPrice(silver: 50);
+                item.backSlot = EquipLoader.GetEquipSlot(Mod, "KoboldDynamiteBackpack", EquipType.Back);
             }
             // Фазовый искривляющий отражатель (2881) - Марсианское безумие (пост-Голем)
             else if (item.type == ItemID.PhasicWarpEjector)
