@@ -80,28 +80,35 @@ namespace hiddencontent
 
             if (w < 8 || h < 8) return;
 
-            // Внешняя рамка (скругление 2px: углы 2x2 срезаны)
-            spriteBatch.Draw(px, new Rectangle(x + 2, y, w - 4, 2), borderColor);             // верх
-            spriteBatch.Draw(px, new Rectangle(x + 2, y + h - 2, w - 4, 2), borderColor);     // низ
-            spriteBatch.Draw(px, new Rectangle(x, y + 2, 2, h - 4), borderColor);             // лево
-            spriteBatch.Draw(px, new Rectangle(x + w - 2, y + 2, 2, h - 4), borderColor);     // право
+            // Внешняя рамка (скругление 2px)
+            spriteBatch.Draw(px, new Rectangle(x + 2, y, w - 4, 2), borderColor);
+            spriteBatch.Draw(px, new Rectangle(x + 2, y + h - 2, w - 4, 2), borderColor);
+            spriteBatch.Draw(px, new Rectangle(x, y + 2, 2, h - 4), borderColor);
+            spriteBatch.Draw(px, new Rectangle(x + w - 2, y + 2, 2, h - 4), borderColor);
 
-            // Внутренние пиксели скругления (делают угол мягче в 2px-сетке)
+            // Внутренние пиксели скругления
             spriteBatch.Draw(px, new Rectangle(x + 2, y + 2, 2, 2), borderColor);
             spriteBatch.Draw(px, new Rectangle(x + w - 4, y + 2, 2, 2), borderColor);
             spriteBatch.Draw(px, new Rectangle(x + 2, y + h - 4, 2, 2), borderColor);
             spriteBatch.Draw(px, new Rectangle(x + w - 4, y + h - 4, 2, 2), borderColor);
 
-            // Основная заливка внутри рамки
+            // Основная заливка
             spriteBatch.Draw(px, new Rectangle(x + 4, y + 2, w - 8, h - 4), bgColor);
             spriteBatch.Draw(px, new Rectangle(x + 2, y + 4, 2, h - 8), bgColor);
             spriteBatch.Draw(px, new Rectangle(x + w - 4, y + 4, 2, h - 8), bgColor);
 
-            // Верхний пиксельный блик (эффект объёмной плашки)
+            // Верхний пиксельный блик
             if (topHighlight.A > 0)
             {
                 spriteBatch.Draw(px, new Rectangle(x + 4, y + 2, w - 8, 2), topHighlight);
             }
+        }
+
+        public static void DrawPixelDivider(SpriteBatch spriteBatch, int x, int y, int width, Color color)
+        {
+            if (width <= 0) return;
+            Texture2D px = TextureAssets.MagicPixel.Value;
+            spriteBatch.Draw(px, new Rectangle(x, y, width, 2), color);
         }
     }
 
@@ -112,25 +119,37 @@ namespace hiddencontent
         private UIElement _toggleButton;
         private UIElement _tabsContainer;
         private UIElement _gridContainer;
+        private UIElement _scrollContent;
         private UIText _emptyLabel;
         private readonly List<CategoryTabButton> _tabButtons = new();
-        private readonly List<HiddenItemSlot> _slots = new();
 
         private HiddenItemCategory _activeCategory = HiddenItemCategory.Unobtainable;
 
         private bool _isCollapsed;
         private float _animProgress = 1f;
 
-        private int _scrollRowOffset;
-        private int _totalRows;
+        private float _scrollOffset;
+        private float _contentHeight;
+        private bool _isDraggingScrollbar;
 
         private const int Columns = 8;
-        private const int VisibleRows = 3;
         private const float SlotSize = 44f;
         private const float SlotGap = 4f;
+        private const float GridWidth = Columns * SlotSize + (Columns - 1) * SlotGap; // 380px
 
-        private const float ExpandedHeight = 224f;
+        private const float SectionHeaderHeight = 22f;
+        private const float SectionHeaderBottomGap = 5f;
+        private const float ComingSoonHeight = 24f;
+        private const float SectionBottomGap = 10f;
+
+        private const float ViewportHeight = 216f;
+        private const float ScrollStep = 44f;
+
+        private const float PanelWidth = 416f;
+        private const float ExpandedHeight = 296f;
         private const float CollapsedHeight = 36f;
+
+        private float MaxScroll => Math.Max(0f, _contentHeight - ViewportHeight);
 
         public override void OnInitialize()
         {
@@ -138,34 +157,33 @@ namespace hiddencontent
             _panel.SetPadding(10);
             _panel.Left.Set(600f, 0f);
             _panel.Top.Set(20f, 0f);
-            _panel.Width.Set(414f, 0f);
+            _panel.Width.Set(PanelWidth, 0f);
             _panel.Height.Set(ExpandedHeight, 0f);
             _panel.OverflowHidden = true;
-            _panel.BackgroundColor = new Color(33, 43, 79, 225);
-            _panel.BorderColor = new Color(18, 22, 42, 240);
+            _panel.BackgroundColor = new Color(33, 43, 79, 228);
+            _panel.BorderColor = new Color(18, 22, 42, 242);
 
             _panel.OnScrollWheel += (evt, element) =>
             {
-                if (_isCollapsed || _totalRows <= VisibleRows) return;
+                if (_isCollapsed || MaxScroll <= 0f) return;
 
-                int maxOffset = Math.Max(0, _totalRows - VisibleRows);
-                int delta = evt.ScrollWheelValue > 0 ? -1 : 1;
-                int next = Math.Clamp(_scrollRowOffset + delta, 0, maxOffset);
-                if (next != _scrollRowOffset)
+                float delta = evt.ScrollWheelValue > 0 ? -ScrollStep : ScrollStep;
+                float next = Math.Clamp(_scrollOffset + delta, 0f, MaxScroll);
+                if (Math.Abs(next - _scrollOffset) > 0.1f)
                 {
-                    _scrollRowOffset = next;
-                    UpdateSlotPositions();
+                    _scrollOffset = next;
+                    ApplyScrollOffset();
                     SoundEngine.PlaySound(SoundID.MenuTick);
                 }
             };
 
-            // Шапка (локализованная)
+            // Шапка
             _headerTitle = new UIText(Language.GetText("Mods.hiddencontent.UI.Title"), 0.78f);
             _headerTitle.Left.Set(2f, 0f);
             _headerTitle.Top.Set(1f, 0f);
             _panel.Append(_headerTitle);
 
-            // Кнопка сворачивания - пиксельная скруглённая кнопка с шевроном
+            // Кнопка сворачивания
             _toggleButton = new UIElement();
             _toggleButton.Width.Set(22f, 0f);
             _toggleButton.Height.Set(22f, 0f);
@@ -175,11 +193,12 @@ namespace hiddencontent
             _toggleButton.OnLeftClick += (evt, element) =>
             {
                 _isCollapsed = !_isCollapsed;
+                _isDraggingScrollbar = false;
                 SoundEngine.PlaySound(SoundID.MenuTick);
             };
             _panel.Append(_toggleButton);
 
-            // Панель вкладок категорий
+            // Вкладки основных категорий
             _tabsContainer = new UIElement();
             _tabsContainer.Left.Set(0f, 0f);
             _tabsContainer.Top.Set(25f, 0f);
@@ -191,16 +210,21 @@ namespace hiddencontent
             AddCategoryTab(HiddenItemCategory.Unimplemented, "Mods.hiddencontent.UI.Categories.Unimplemented", 1);
             AddCategoryTab(HiddenItemCategory.Removed, "Mods.hiddencontent.UI.Categories.Removed", 2);
 
-            // Область сетки с обрезкой выходящих за пределы рядов
+            // Область просмотра с обрезкой
             _gridContainer = new UIElement();
             _gridContainer.Left.Set(0f, 0f);
-            _gridContainer.Top.Set(55f, 0f);
-            _gridContainer.Width.Set(Columns * (SlotSize + SlotGap), 0f);
-            _gridContainer.Height.Set(VisibleRows * (SlotSize + SlotGap), 0f);
+            _gridContainer.Top.Set(58f, 0f);
+            _gridContainer.Width.Set(GridWidth, 0f);
+            _gridContainer.Height.Set(ViewportHeight, 0f);
             _gridContainer.OverflowHidden = true;
             _panel.Append(_gridContainer);
 
-            // Текст для пустой категории
+            _scrollContent = new UIElement();
+            _scrollContent.Left.Set(0f, 0f);
+            _scrollContent.Top.Set(0f, 0f);
+            _scrollContent.Width.Set(GridWidth, 0f);
+            _gridContainer.Append(_scrollContent);
+
             _emptyLabel = new UIText(Language.GetText("Mods.hiddencontent.UI.EmptyCategory"), 0.78f);
             _emptyLabel.HAlign = 0.5f;
             _emptyLabel.VAlign = 0.5f;
@@ -247,42 +271,97 @@ namespace hiddencontent
 
         private void RebuildGridForCategory(HiddenItemCategory category)
         {
-            _gridContainer.RemoveAllChildren();
-            _slots.Clear();
-            _scrollRowOffset = 0;
+            _scrollContent.RemoveAllChildren();
+            _scrollOffset = 0f;
+            _isDraggingScrollbar = false;
 
-            int[] ids = HiddenItemsSystem.GetItemsByCategory(category);
-            _totalRows = (int)Math.Ceiling(ids.Length / (float)Columns);
-
-            if (ids.Length == 0)
+            IReadOnlyList<HiddenItemSection> sections = HiddenItemsSystem.GetSectionsByCategory(category);
+            if (sections.Count == 0)
             {
-                _gridContainer.Append(_emptyLabel);
-                _gridContainer.Recalculate();
+                _contentHeight = ViewportHeight;
+                _scrollContent.Height.Set(ViewportHeight, 0f);
+                _scrollContent.Append(_emptyLabel);
+                ApplyScrollOffset();
                 return;
             }
 
-            for (int i = 0; i < ids.Length; i++)
+            float cursorY = 0f;
+
+            for (int s = 0; s < sections.Count; s++)
             {
-                var slot = new HiddenItemSlot(ids[i]);
-                _slots.Add(slot);
-                _gridContainer.Append(slot);
+                HiddenItemSection section = sections[s];
+                int count = section.ItemIds.Length;
+
+                // Заголовок подкатегории
+                var header = new SubcategoryHeader(
+                    Language.GetText($"Mods.hiddencontent.UI.Subcategories.{section.Subcategory}"),
+                    count,
+                    _gridContainer
+                );
+                header.Left.Set(0f, 0f);
+                header.Top.Set(cursorY, 0f);
+                header.Width.Set(GridWidth, 0f);
+                header.Height.Set(SectionHeaderHeight, 0f);
+                _scrollContent.Append(header);
+
+                cursorY += SectionHeaderHeight + SectionHeaderBottomGap;
+
+                if (count == 0)
+                {
+                    // Заглушка "Скоро..." для пустых подкатегорий
+                    var placeholder = new ComingSoonPlaque(
+                        Language.GetText("Mods.hiddencontent.UI.ComingSoon"),
+                        _gridContainer
+                    );
+                    placeholder.Left.Set(0f, 0f);
+                    placeholder.Top.Set(cursorY, 0f);
+                    placeholder.Width.Set(GridWidth, 0f);
+                    placeholder.Height.Set(ComingSoonHeight, 0f);
+                    _scrollContent.Append(placeholder);
+
+                    cursorY += ComingSoonHeight;
+                }
+                else
+                {
+                    int rows = (int)Math.Ceiling(count / (float)Columns);
+                    for (int i = 0; i < count; i++)
+                    {
+                        int col = i % Columns;
+                        int row = i / Columns;
+
+                        var slot = new HiddenItemSlot(section.ItemIds[i], _gridContainer);
+                        slot.Left.Set(col * (SlotSize + SlotGap), 0f);
+                        slot.Top.Set(cursorY + row * (SlotSize + SlotGap), 0f);
+                        _scrollContent.Append(slot);
+                    }
+
+                    cursorY += rows * SlotSize + Math.Max(0, rows - 1) * SlotGap;
+                }
+
+                if (s < sections.Count - 1)
+                    cursorY += SectionBottomGap;
             }
 
-            UpdateSlotPositions();
+            _contentHeight = Math.Max(ViewportHeight, cursorY + 4f);
+            _scrollContent.Height.Set(_contentHeight, 0f);
+            ApplyScrollOffset();
         }
 
-        private void UpdateSlotPositions()
+        private void ApplyScrollOffset()
         {
-            for (int i = 0; i < _slots.Count; i++)
-            {
-                int col = i % Columns;
-                int row = i / Columns - _scrollRowOffset;
-
-                _slots[i].Left.Set(col * (SlotSize + SlotGap), 0f);
-                _slots[i].Top.Set(row * (SlotSize + SlotGap), 0f);
-                _slots[i].IsVisibleRow = row >= 0 && row < VisibleRows;
-            }
+            _scrollContent.Top.Set(-MathF.Round(_scrollOffset), 0f);
             _gridContainer.Recalculate();
+        }
+
+        private Rectangle GetScrollbarTrackRect()
+        {
+            CalculatedStyle gridDims = _gridContainer.GetDimensions();
+            return new Rectangle(
+                (int)(gridDims.X + gridDims.Width + 6f),
+                (int)gridDims.Y,
+                6,
+                (int)gridDims.Height
+            );
         }
 
         public override void Update(GameTime gameTime)
@@ -304,6 +383,36 @@ namespace hiddencontent
                 Recalculate();
             }
 
+            // Перетаскивание ползунка скроллбара мышкой
+            if (!_isCollapsed && _animProgress > 0.9f && MaxScroll > 0f)
+            {
+                Rectangle track = GetScrollbarTrackRect();
+                Rectangle hitArea = new(track.X - 3, track.Y, track.Width + 6, track.Height);
+
+                if (Main.mouseLeft)
+                {
+                    if (!_isDraggingScrollbar && Main.mouseLeftRelease == false && hitArea.Contains((int)Main.MouseScreen.X, (int)Main.MouseScreen.Y))
+                    {
+                        _isDraggingScrollbar = true;
+                    }
+
+                    if (_isDraggingScrollbar)
+                    {
+                        float ratio = Math.Clamp((Main.MouseScreen.Y - track.Y) / Math.Max(1f, track.Height), 0f, 1f);
+                        _scrollOffset = ratio * MaxScroll;
+                        ApplyScrollOffset();
+                    }
+                }
+                else
+                {
+                    _isDraggingScrollbar = false;
+                }
+            }
+            else
+            {
+                _isDraggingScrollbar = false;
+            }
+
             if (!_isCollapsed || _animProgress > 0.05f)
                 base.Update(gameTime);
             else
@@ -319,27 +428,38 @@ namespace hiddencontent
 
             Texture2D px = TextureAssets.MagicPixel.Value;
 
-            // Полоса прокрутки справа от сетки, если рядов больше 3
-            if (!_isCollapsed && _animProgress > 0.85f && _totalRows > VisibleRows)
+            // Пиксельный разделитель между вкладками и областью подкатегорий
+            if (!_isCollapsed && _animProgress > 0.5f)
             {
-                CalculatedStyle gridDims = _gridContainer.GetDimensions();
-                int trackX = (int)(gridDims.X + gridDims.Width + 4f);
-                int trackY = (int)gridDims.Y + 2;
-                int trackW = 4;
-                int trackH = (int)gridDims.Height - 6;
-
-                spriteBatch.Draw(px, new Rectangle(trackX, trackY, trackW, trackH), new Color(18, 22, 42, 200));
-
-                float visibleRatio = VisibleRows / (float)_totalRows;
-                int thumbH = Math.Max(16, (int)(trackH * visibleRatio));
-                int maxOffset = _totalRows - VisibleRows;
-                float scrollRatio = maxOffset > 0 ? _scrollRowOffset / (float)maxOffset : 0f;
-                int thumbY = trackY + (int)((trackH - thumbH) * scrollRatio);
-
-                spriteBatch.Draw(px, new Rectangle(trackX, thumbY, trackW, thumbH), new Color(110, 165, 245, 230));
+                CalculatedStyle tabsDims = _tabsContainer.GetDimensions();
+                PixelUIHelper.DrawPixelDivider(
+                    spriteBatch,
+                    (int)tabsDims.X,
+                    (int)(tabsDims.Y + tabsDims.Height + 4),
+                    (int)tabsDims.Width,
+                    new Color(18, 22, 42, 220)
+                );
             }
 
-            // Кнопка сворачивания - пиксельная скруглённая плашка
+            // Пиксельный скроллбар справа от сетки
+            if (!_isCollapsed && _animProgress > 0.85f && MaxScroll > 0f)
+            {
+                Rectangle track = GetScrollbarTrackRect();
+                spriteBatch.Draw(px, track, new Color(18, 22, 42, 210));
+
+                float visibleRatio = ViewportHeight / _contentHeight;
+                int thumbH = Math.Max(20, (int)(track.Height * visibleRatio));
+                float scrollRatio = _scrollOffset / MaxScroll;
+                int thumbY = track.Y + (int)((track.Height - thumbH) * scrollRatio);
+
+                bool barHover = _isDraggingScrollbar || track.Contains((int)Main.MouseScreen.X, (int)Main.MouseScreen.Y);
+                Color thumbCol = barHover ? new Color(145, 200, 255, 245) : new Color(102, 154, 235, 230);
+
+                spriteBatch.Draw(px, new Rectangle(track.X, thumbY, track.Width, thumbH), thumbCol);
+                spriteBatch.Draw(px, new Rectangle(track.X, thumbY, track.Width, 2), Color.White * 0.22f);
+            }
+
+            // Кнопка сворачивания
             CalculatedStyle btnDims = _toggleButton.GetDimensions();
             bool hovered = _toggleButton.ContainsPoint(Main.MouseScreen);
 
@@ -363,6 +483,91 @@ namespace hiddencontent
             spriteBatch.Draw(px, new Rectangle(cx + 1, startY + 2 * dir, 2, 2), iconCol);
             spriteBatch.Draw(px, new Rectangle(cx - 5, startY + 4 * dir, 2, 2), iconCol);
             spriteBatch.Draw(px, new Rectangle(cx + 3, startY + 4 * dir, 2, 2), iconCol);
+        }
+    }
+
+    public class SubcategoryHeader : UIElement
+    {
+        private readonly UIElement _viewport;
+        private readonly bool _isEmpty;
+
+        public SubcategoryHeader(LocalizedText title, int itemCount, UIElement viewport)
+        {
+            _viewport = viewport;
+            _isEmpty = itemCount == 0;
+
+            var label = new UIText(title, 0.68f);
+            label.Left.Set(8f, 0f);
+            label.VAlign = 0.5f;
+            label.TextColor = _isEmpty ? new Color(150, 164, 198) : new Color(232, 240, 255);
+            Append(label);
+
+            var countText = new UIText(itemCount.ToString(), 0.62f);
+            countText.HAlign = 1f;
+            countText.Left.Set(-8f, 0f);
+            countText.VAlign = 0.5f;
+            countText.TextColor = _isEmpty ? new Color(115, 130, 165) : new Color(165, 195, 240);
+            Append(countText);
+        }
+
+        private bool IsInViewport()
+        {
+            CalculatedStyle view = _viewport.GetDimensions();
+            CalculatedStyle dims = GetDimensions();
+            return dims.Y + dims.Height > view.Y && dims.Y < view.Y + view.Height;
+        }
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            if (!IsInViewport()) return;
+
+            CalculatedStyle dims = GetDimensions();
+            Rectangle rect = new((int)dims.X, (int)dims.Y, (int)dims.Width, (int)dims.Height);
+
+            Color bg = _isEmpty ? new Color(24, 31, 58, 175) : new Color(28, 37, 70, 225);
+            Color border = _isEmpty ? new Color(16, 20, 40, 195) : new Color(16, 20, 40, 235);
+            Color highlight = _isEmpty ? Color.Transparent : Color.White * 0.04f;
+
+            PixelUIHelper.DrawPixelPlaque(spriteBatch, rect, bg, border, highlight);
+        }
+    }
+
+    public class ComingSoonPlaque : UIElement
+    {
+        private readonly UIElement _viewport;
+
+        public ComingSoonPlaque(LocalizedText text, UIElement viewport)
+        {
+            _viewport = viewport;
+
+            var label = new UIText(text, 0.64f);
+            label.HAlign = 0.5f;
+            label.VAlign = 0.5f;
+            label.TextColor = new Color(148, 162, 196);
+            Append(label);
+        }
+
+        private bool IsInViewport()
+        {
+            CalculatedStyle view = _viewport.GetDimensions();
+            CalculatedStyle dims = GetDimensions();
+            return dims.Y + dims.Height > view.Y && dims.Y < view.Y + view.Height;
+        }
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            if (!IsInViewport()) return;
+
+            CalculatedStyle dims = GetDimensions();
+            Rectangle rect = new((int)dims.X, (int)dims.Y, (int)dims.Width, (int)dims.Height);
+
+            PixelUIHelper.DrawPixelPlaque(
+                spriteBatch,
+                rect,
+                new Color(22, 29, 56, 155),
+                new Color(16, 20, 40, 190),
+                Color.Transparent
+            );
         }
     }
 
@@ -423,17 +628,26 @@ namespace hiddencontent
     public class HiddenItemSlot : UIElement
     {
         private readonly int _itemType;
+        private readonly UIElement _viewport;
         private Item _displayItem;
         private int _rightClickTimer;
 
-        public bool IsVisibleRow { get; set; } = true;
-
-        public HiddenItemSlot(int itemType)
+        public HiddenItemSlot(int itemType, UIElement viewport)
         {
             _itemType = itemType;
+            _viewport = viewport;
             Width.Set(44f, 0f);
             Height.Set(44f, 0f);
         }
+
+        private bool IsInViewport()
+        {
+            CalculatedStyle view = _viewport.GetDimensions();
+            CalculatedStyle dims = GetDimensions();
+            return dims.Y + dims.Height > view.Y && dims.Y < view.Y + view.Height;
+        }
+
+        private bool IsInteractable() => IsInViewport() && _viewport.ContainsPoint(Main.MouseScreen);
 
         private Item GetDisplayItem()
         {
@@ -448,7 +662,7 @@ namespace hiddencontent
         public override void LeftMouseDown(UIMouseEvent evt)
         {
             base.LeftMouseDown(evt);
-            if (!IsVisibleRow) return;
+            if (!IsInteractable()) return;
 
             TakeToCursor(GetDisplayItem().maxStack);
         }
@@ -456,7 +670,7 @@ namespace hiddencontent
         public override void RightMouseDown(UIMouseEvent evt)
         {
             base.RightMouseDown(evt);
-            if (!IsVisibleRow) return;
+            if (!IsInteractable()) return;
 
             TakeToCursor(1);
             _rightClickTimer = 22;
@@ -466,8 +680,7 @@ namespace hiddencontent
         {
             base.Update(gameTime);
 
-            // Автодобор по 1 шт. при удержании ПКМ
-            if (!IsVisibleRow || !ContainsPoint(Main.MouseScreen) || !Main.mouseRight)
+            if (!IsInteractable() || !ContainsPoint(Main.MouseScreen) || !Main.mouseRight)
             {
                 _rightClickTimer = 0;
                 return;
@@ -503,18 +716,16 @@ namespace hiddencontent
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            if (!IsVisibleRow) return;
+            if (!IsInViewport()) return;
 
             CalculatedStyle dims = GetDimensions();
-            bool isHovered = ContainsPoint(Main.MouseScreen);
+            bool isHovered = IsInteractable() && ContainsPoint(Main.MouseScreen);
 
-            // Нативная ванильная текстура слота инвентаря Terraria (44 / 52 = ~0.846f)
             Texture2D slotTex = TextureAssets.InventoryBack.Value;
             float slotScale = dims.Width / slotTex.Width;
-            Color slotColor = isHovered ? new Color(255, 255, 255, 255) : new Color(225, 232, 255, 235);
+            Color slotColor = isHovered ? Color.White : new Color(225, 232, 255, 235);
             spriteBatch.Draw(slotTex, new Vector2(dims.X, dims.Y), null, slotColor, 0f, Vector2.Zero, slotScale, SpriteEffects.None, 0f);
 
-            // Иконка предмета по центру слота
             Main.instance.LoadItem(_itemType);
             Texture2D tex = TextureAssets.Item[_itemType].Value;
             Rectangle frame = Main.itemAnimations[_itemType] != null

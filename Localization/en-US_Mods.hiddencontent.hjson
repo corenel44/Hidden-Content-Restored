@@ -7,6 +7,24 @@ UI: {
 		Unimplemented: Unimplemented
 		Removed: Removed
 	}
+
+	ComingSoon: Coming soon...
+
+	Subcategories: {
+		Weapons: Weapons
+		Ammo: Ammo
+		Tools: Tools
+		Armor: Armor
+		Vanity: Vanity
+		Accessories: Accessories
+		Consumables: Consumables
+		TreasureBags: Treasure Bags
+		Materials: Materials
+		Pets: Pets
+		Banners: Banners
+		Placeables: Placeables
+		Misc: Miscellaneous
+	}
 }
 
 Tooltips: {

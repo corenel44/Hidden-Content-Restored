@@ -7,6 +7,24 @@ UI: {
 		Unimplemented: Нереализованные
 		Removed: Удалённые
 	}
+
+	ComingSoon: Скоро...
+
+	Subcategories: {
+		Weapons: Оружие
+		Ammo: Боеприпасы
+		Tools: Инструменты
+		Armor: Броня
+		Vanity: Украшения
+		Accessories: Аксессуары
+		Consumables: Расходники
+		TreasureBags: Мешки с сокровищами
+		Materials: Материалы
+		Pets: Питомцы
+		Banners: Знамёна
+		Placeables: Блоки и мебель
+		Misc: Прочее
+	}
 }
 
 Tooltips: {

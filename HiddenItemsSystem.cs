@@ -24,73 +24,114 @@ namespace hiddencontent
         Removed
     }
 
+    public enum HiddenItemSubcategory
+    {
+        Weapons,
+        Ammo,
+        Tools,
+        Armor,
+        Vanity,
+        Accessories,
+        Consumables,
+        TreasureBags,
+        Materials,
+        Pets,
+        Banners,
+        Placeables,
+        Misc
+    }
+
+    public readonly struct HiddenItemSection
+    {
+        public HiddenItemSubcategory Subcategory { get; }
+        public int[] ItemIds { get; }
+
+        public HiddenItemSection(HiddenItemSubcategory subcategory, int[] itemIds)
+        {
+            Subcategory = subcategory;
+            ItemIds = itemIds;
+        }
+    }
+
     public class HiddenItemsSystem : ModSystem
     {
         private static readonly FieldInfo ModPlayersField = FindModPlayersField();
 
-        // Недоступные предметы (последовательность сохранена)
-        public static readonly int[] UnobtainableItemIds =
+        // Недоступные предметы (только актуальные подкатегории)
+        private static readonly HiddenItemSection[] UnobtainableSections =
         {
-            ItemID.FirstFractal,
-            ItemID.SkeletonBow,
+            new(HiddenItemSubcategory.Weapons, new int[]
+            {
+                ItemID.FirstFractal,
+                ItemID.SkeletonBow
+            }),
+            new(HiddenItemSubcategory.Tools, new int[]
+            {
+                // Vortex
+                ItemID.VortexAxe,
+                ItemID.VortexChainsaw,
+                ItemID.VortexHammer,
 
-            // Vortex
-            ItemID.VortexAxe,
-            ItemID.VortexChainsaw,
-            ItemID.VortexHammer,
+                // Nebula
+                ItemID.NebulaAxe,
+                ItemID.NebulaChainsaw,
+                ItemID.NebulaHammer,
 
-            // Nebula
-            ItemID.NebulaAxe,
-            ItemID.NebulaChainsaw,
-            ItemID.NebulaHammer,
+                // Solar Flare
+                ItemID.SolarFlareAxe,
+                ItemID.SolarFlareChainsaw,
+                ItemID.SolarFlareHammer,
 
-            // Solar Flare
-            ItemID.SolarFlareAxe,
-            ItemID.SolarFlareChainsaw,
-            ItemID.SolarFlareHammer,
-
-            // Stardust
-            ItemID.StardustAxe,
-            ItemID.StardustChainsaw,
-            ItemID.StardustHammer,
-
-            // Скрытые мешки с сокровищами
-            ItemID.CultistBossBag,
-
-            // Скрытые знамёна
-            ItemID.BlueCultistFighterBanner,
-            ItemID.WhiteCultistArcherBanner,
-            ItemID.WhiteCultistCasterBanner,
-            ItemID.WhiteCultistFighterBanner,
-            ItemID.SeveredHandBanner,
-            ItemID.PoisonousSporeBanner,
-
-            // Прочие недоступные
-            ItemID.ColorOnlyDye,
-            ItemID.BoneBlock
+                // Stardust
+                ItemID.StardustAxe,
+                ItemID.StardustChainsaw,
+                ItemID.StardustHammer
+            }),
+            new(HiddenItemSubcategory.TreasureBags, new int[]
+            {
+                ItemID.CultistBossBag
+            }),
+            new(HiddenItemSubcategory.Banners, new int[]
+            {
+                ItemID.BlueCultistFighterBanner,
+                ItemID.WhiteCultistArcherBanner,
+                ItemID.WhiteCultistCasterBanner,
+                ItemID.WhiteCultistFighterBanner,
+                ItemID.SeveredHandBanner,
+                ItemID.PoisonousSporeBanner
+            }),
+            new(HiddenItemSubcategory.Misc, new int[]
+            {
+                ItemID.ColorOnlyDye,
+                ItemID.BoneBlock
+            })
         };
 
-        private static readonly int[] VanillaUnimplementedItemIds =
-        {
-            ItemID.BossBagDarkMage,
-            ItemID.BossBagOgre,
-            ItemID.ApplePieSlice,
-            ItemID.EtherianJavelin,
-            ItemID.BoringBow,
-            ItemID.GoblinMask,
-            ItemID.OgreMask,
-            ItemID.GoblinBomberCap,
-            ItemID.KoboldDynamiteBackpack,
-            ItemID.PhasicWarpEjector,
-        };
+        private static HiddenItemSection[] UnimplementedSections = Array.Empty<HiddenItemSection>();
+        private static HiddenItemSection[] RemovedSections = Array.Empty<HiddenItemSection>();
 
-        // Нереализованные предметы (последовательность сохранена)
-        public static int[] UnimplementedItemIds { get; private set; } = VanillaUnimplementedItemIds;
-
-        // Удалённые предметы
+        public static readonly int[] UnobtainableItemIds = FlattenSections(UnobtainableSections);
+        public static int[] UnimplementedItemIds { get; private set; } = Array.Empty<int>();
         public static int[] RemovedItemIds { get; private set; } = Array.Empty<int>();
         public static int[] RestoredItemIds { get; private set; } = Array.Empty<int>();
         public static HashSet<int> RestoredItemSet { get; private set; } = new();
+
+        private static int[] FlattenSections(IReadOnlyList<HiddenItemSection> sections)
+        {
+            int total = 0;
+            for (int i = 0; i < sections.Count; i++)
+                total += sections[i].ItemIds.Length;
+
+            int[] result = new int[total];
+            int offset = 0;
+            for (int i = 0; i < sections.Count; i++)
+            {
+                int[] ids = sections[i].ItemIds;
+                Array.Copy(ids, 0, result, offset, ids.Length);
+                offset += ids.Length;
+            }
+            return result;
+        }
 
         private static int[] BuildAllRestoredItemIds()
         {
@@ -107,6 +148,14 @@ namespace hiddencontent
             HiddenItemCategory.Unimplemented => UnimplementedItemIds,
             HiddenItemCategory.Removed => RemovedItemIds,
             _ => UnobtainableItemIds
+        };
+
+        public static IReadOnlyList<HiddenItemSection> GetSectionsByCategory(HiddenItemCategory category) => category switch
+        {
+            HiddenItemCategory.Unobtainable => UnobtainableSections,
+            HiddenItemCategory.Unimplemented => UnimplementedSections,
+            HiddenItemCategory.Removed => RemovedSections,
+            _ => UnobtainableSections
         };
 
         private static FieldInfo FindModPlayersField()
@@ -170,61 +219,109 @@ namespace hiddencontent
 
         public override void SetStaticDefaults()
         {
-            var unimplemented = new List<int>(VanillaUnimplementedItemIds)
+            // Нереализованные (только актуальные подкатегории)
+            UnimplementedSections = new HiddenItemSection[]
             {
-                ModContent.ItemType<TrappedLockedGoldChest>(),
-                ModContent.ItemType<TrappedLockedShadowChest>(),
-                ModContent.ItemType<TrappedBarrel>(),
-                ModContent.ItemType<TrappedTrashCan>(),
-                ModContent.ItemType<TrappedLockedJungleChest>(),
-                ModContent.ItemType<TrappedLockedCorruptionChest>(),
-                ModContent.ItemType<TrappedLockedCrimsonChest>(),
-                ModContent.ItemType<TrappedLockedHallowedChest>(),
-                ModContent.ItemType<TrappedLockedIceChest>(),
-                ModContent.ItemType<TrappedDeadMansChest>(),
-                ModContent.ItemType<TrappedLockedDesertChest>(),
+                new(HiddenItemSubcategory.Weapons, new int[]
+                {
+                    ItemID.EtherianJavelin,
+                    ItemID.BoringBow,
+                    ItemID.PhasicWarpEjector
+                }),
+                new(HiddenItemSubcategory.Vanity, new int[]
+                {
+                    ItemID.GoblinMask,
+                    ItemID.OgreMask,
+                    ItemID.GoblinBomberCap,
+                    ItemID.KoboldDynamiteBackpack
+                }),
+                new(HiddenItemSubcategory.TreasureBags, new int[]
+                {
+                    ItemID.BossBagDarkMage,
+                    ItemID.BossBagOgre
+                }),
+                new(HiddenItemSubcategory.Consumables, new int[]
+                {
+                    ItemID.ApplePieSlice
+                }),
+                new(HiddenItemSubcategory.Placeables, new int[]
+                {
+                    ModContent.ItemType<TrappedLockedGoldChest>(),
+                    ModContent.ItemType<TrappedLockedShadowChest>(),
+                    ModContent.ItemType<TrappedBarrel>(),
+                    ModContent.ItemType<TrappedTrashCan>(),
+                    ModContent.ItemType<TrappedLockedJungleChest>(),
+                    ModContent.ItemType<TrappedLockedCorruptionChest>(),
+                    ModContent.ItemType<TrappedLockedCrimsonChest>(),
+                    ModContent.ItemType<TrappedLockedHallowedChest>(),
+                    ModContent.ItemType<TrappedLockedIceChest>(),
+                    ModContent.ItemType<TrappedDeadMansChest>(),
+                    ModContent.ItemType<TrappedLockedDesertChest>()
+                })
             };
-            UnimplementedItemIds = unimplemented.ToArray();
 
-            RemovedItemIds = new[]
+            // Удалённые (включая пустые подкатегории с заглушкой "Скоро...")
+            RemovedSections = new HiddenItemSection[]
             {
-                ModContent.ItemType<SoulScythe>(),
-                ModContent.ItemType<Scythe>(),
-                ModContent.ItemType<Icemourne>(),
-                ModContent.ItemType<EggCannon>(),
-                ModContent.ItemType<RomanCandle>(),
-                ModContent.ItemType<VulcanRepeater>(),
-                ModContent.ItemType<VulcanBolt>(),
-                ModContent.ItemType<Sharanga>(),
-                ModContent.ItemType<SpectralArrow>(),
-                ModContent.ItemType<HeartArrow>(),
-                ModContent.ItemType<HolyHandGrenade>(),
-                ModContent.ItemType<Tizona>(),
-                ModContent.ItemType<Tonbogiri>(),
-                ModContent.ItemType<Zapinator>(),
-                ModContent.ItemType<SoulOfBlight>(),
-                ModContent.ItemType<DragonMask>(),
-                ModContent.ItemType<DragonBreastplate>(),
-                ModContent.ItemType<DragonGreaves>(),
-                ModContent.ItemType<TitanHelmet>(),
-                ModContent.ItemType<TitanMail>(),
-                ModContent.ItemType<TitanLeggings>(),
-                ModContent.ItemType<SpectralHeadgear>(),
-                ModContent.ItemType<SpectralArmor>(),
-                ModContent.ItemType<SpectralSubligar>(),
-                ModContent.ItemType<GeorgesHat>(),
-                ModContent.ItemType<GeorgesTuxedoShirt>(),
-                ModContent.ItemType<GeorgesTuxedoPants>(),
-                ModContent.ItemType<FabulousRibbon>(),
-                ModContent.ItemType<FabulousDress>(),
-                ModContent.ItemType<FabulousSlippers>(),
-                ModContent.ItemType<AlpineHat>(),
-                ModContent.ItemType<Lederweste>(),
-                ModContent.ItemType<Lederhosen>(),
-                ModContent.ItemType<OktoberLocks>(),
-                ModContent.ItemType<DirndlBlouse>(),
-                ModContent.ItemType<DirndlSkirt>(),
+                new(HiddenItemSubcategory.Weapons, new int[]
+                {
+                    ModContent.ItemType<SoulScythe>(),
+                    ModContent.ItemType<Scythe>(),
+                    ModContent.ItemType<Icemourne>(),
+                    ModContent.ItemType<EggCannon>(),
+                    ModContent.ItemType<RomanCandle>(),
+                    ModContent.ItemType<VulcanRepeater>(),
+                    ModContent.ItemType<Sharanga>(),
+                    ModContent.ItemType<HolyHandGrenade>(),
+                    ModContent.ItemType<Tizona>(),
+                    ModContent.ItemType<Tonbogiri>(),
+                    ModContent.ItemType<Zapinator>()
+                }),
+                new(HiddenItemSubcategory.Ammo, new int[]
+                {
+                    ModContent.ItemType<VulcanBolt>(),
+                    ModContent.ItemType<SpectralArrow>(),
+                    ModContent.ItemType<HeartArrow>()
+                }),
+                new(HiddenItemSubcategory.Armor, new int[]
+                {
+                    ModContent.ItemType<DragonMask>(),
+                    ModContent.ItemType<DragonBreastplate>(),
+                    ModContent.ItemType<DragonGreaves>(),
+                    ModContent.ItemType<TitanHelmet>(),
+                    ModContent.ItemType<TitanMail>(),
+                    ModContent.ItemType<TitanLeggings>(),
+                    ModContent.ItemType<SpectralHeadgear>(),
+                    ModContent.ItemType<SpectralArmor>(),
+                    ModContent.ItemType<SpectralSubligar>()
+                }),
+                new(HiddenItemSubcategory.Vanity, new int[]
+                {
+                    ModContent.ItemType<GeorgesHat>(),
+                    ModContent.ItemType<GeorgesTuxedoShirt>(),
+                    ModContent.ItemType<GeorgesTuxedoPants>(),
+                    ModContent.ItemType<FabulousRibbon>(),
+                    ModContent.ItemType<FabulousDress>(),
+                    ModContent.ItemType<FabulousSlippers>(),
+                    ModContent.ItemType<AlpineHat>(),
+                    ModContent.ItemType<Lederweste>(),
+                    ModContent.ItemType<Lederhosen>(),
+                    ModContent.ItemType<OktoberLocks>(),
+                    ModContent.ItemType<DirndlBlouse>(),
+                    ModContent.ItemType<DirndlSkirt>()
+                }),
+                new(HiddenItemSubcategory.Materials, new int[]
+                {
+                    ModContent.ItemType<SoulOfBlight>()
+                }),
+                new(HiddenItemSubcategory.Accessories, Array.Empty<int>()),
+                new(HiddenItemSubcategory.Consumables, Array.Empty<int>()),
+                new(HiddenItemSubcategory.Pets, Array.Empty<int>()),
+                new(HiddenItemSubcategory.Placeables, Array.Empty<int>())
             };
+
+            UnimplementedItemIds = FlattenSections(UnimplementedSections);
+            RemovedItemIds = FlattenSections(RemovedSections);
 
             RestoredItemIds = BuildAllRestoredItemIds();
             RestoredItemSet = new HashSet<int>(RestoredItemIds);
@@ -690,6 +787,7 @@ namespace hiddencontent
             }
         }
     }
+
     public class ZapinatorDropGlobalNPC : GlobalNPC
     {
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
@@ -865,4 +963,3 @@ namespace hiddencontent
         }
     }
 }
-
