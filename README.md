@@ -15,6 +15,12 @@ A mod for Terraria (tModLoader) that restores unobtainable, unimplemented, and r
 > [!NOTE]
 > Version `v0.4` is in active development. Balance and mechanics may change in future updates.
 
+## Wiki
+
+Full list of all 80 restored items with stats, sprites, projectiles, crafting recipes, obtaining methods, and version history (EN & RU)
+
+> [Open Official Wiki](https://corenel44.github.io/Hidden-Content-Restored/)
+
 ## Features
 
 Browse and use restored items directly from the in-game panel:
