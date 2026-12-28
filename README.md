@@ -1,13 +1,12 @@
 **Language:** **English** | [Русский](READMEru.md)
 
-# Hidden Content Restored
 <div align="center">
   <img src="icon_round.png" alt="Hidden Content Restored" width="140" />
-  <h1>Hidden Content Restored</h1>
+  <h3>Hidden Content Restored</h3>
   <p>
-    <img src="https://img.shields.io/badge/version-v0.3.1-blue?style=flat-square" alt="Version" />
-    <img src="https://img.shields.io/badge/by-corenel-blueviolet?style=flat-square" alt="Author" />
-    <img src="https://img.shields.io/badge/tModLoader-1.4.4-green?style=flat-square" alt="tModLoader" />
+    <img src="https://img.shields.io/badge/version-v0.3.1-38bdf8?style=flat-square&labelColor=1e2436" alt="Version" />
+    <img src="https://img.shields.io/badge/by-corenel-f59e0b?style=flat-square&labelColor=1e2436" alt="Author" />
+    <img src="https://img.shields.io/badge/tModLoader-1.4.4-6366f1?style=flat-square&labelColor=1e2436" alt="tModLoader" />
   </p>
 </div>
 
