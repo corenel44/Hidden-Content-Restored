@@ -333,6 +333,31 @@ Items: {
 		DisplayName: Dirndl Skirt
 		Tooltip: ""
 	}
+
+	JungleKeyMold: {
+		DisplayName: Jungle Key Mold
+		Tooltip: Used for crafting a Jungle Key
+	}
+
+	CorruptionKeyMold: {
+		DisplayName: Corruption Key Mold
+		Tooltip: Used for crafting a Corruption Key
+	}
+
+	CrimsonKeyMold: {
+		DisplayName: Crimson Key Mold
+		Tooltip: Used for crafting a Crimson Key
+	}
+
+	HallowedKeyMold: {
+		DisplayName: Hallowed Key Mold
+		Tooltip: Used for crafting a Hallowed Key
+	}
+
+	FrozenKeyMold: {
+		DisplayName: Frozen Key Mold
+		Tooltip: Used for crafting a Frozen Key
+	}
 }
 
 Conditions: {

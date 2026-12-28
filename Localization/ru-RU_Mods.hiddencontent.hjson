@@ -333,6 +333,31 @@ Items: {
 		DisplayName: Юбка дирндль
 		Tooltip: ""
 	}
+
+	JungleKeyMold: {
+		DisplayName: Форма для ключа джунглей
+		Tooltip: Используется для создания ключа джунглей
+	}
+
+	CorruptionKeyMold: {
+		DisplayName: Форма для порченого ключа
+		Tooltip: Используется для создания порченого ключа
+	}
+
+	CrimsonKeyMold: {
+		DisplayName: Форма для багрового ключа
+		Tooltip: Используется для создания багрового ключа
+	}
+
+	HallowedKeyMold: {
+		DisplayName: Форма для освящённого ключа
+		Tooltip: Используется для создания освящённого ключа
+	}
+
+	FrozenKeyMold: {
+		DisplayName: Форма для замороженного ключа
+		Tooltip: Используется для создания замороженного ключа
+	}
 }
 
 Conditions: {

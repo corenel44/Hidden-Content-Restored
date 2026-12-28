@@ -14,6 +14,7 @@ using Terraria.ModLoader.IO;
 using Terraria.Utilities;
 using hiddencontent.Content.Items.Removed;
 using hiddencontent.Content.Projectiles.Removed;
+using hiddencontent.Content.Items;
 
 namespace hiddencontent
 {
@@ -312,7 +313,12 @@ namespace hiddencontent
                 }),
                 new(HiddenItemSubcategory.Materials, new int[]
                 {
-                    ModContent.ItemType<SoulOfBlight>()
+                    ModContent.ItemType<SoulOfBlight>(),
+                    ModContent.ItemType<JungleKeyMold>(),
+                    ModContent.ItemType<CorruptionKeyMold>(),
+                    ModContent.ItemType<CrimsonKeyMold>(),
+                    ModContent.ItemType<HallowedKeyMold>(),
+                    ModContent.ItemType<FrozenKeyMold>()
                 }),
                 new(HiddenItemSubcategory.Accessories, Array.Empty<int>()),
                 new(HiddenItemSubcategory.Consumables, Array.Empty<int>()),
