@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidden Content Restored Wiki</title>
+  <link rel="icon" type="image/png" href="images/vanilla/FirstFractal.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button id="menu-toggle" class="icon-btn" aria-label="Menu">&#9776;</button>
+        <a href="#home" class="brand">
+          <img src="images/vanilla/FirstFractal.png" alt="Logo" class="brand-icon pixel" />
+          <div class="brand-text">
+            <span class="brand-title">Hidden Content Restored</span>
+            <span class="brand-sub">Official Mod Wiki &bull; v0.3.1</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Поиск предметов... / Search items..." autocomplete="off" />
+        <div id="search-results" class="search-results hidden"></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch">
+          <button id="btn-en" class="lang-btn" data-lang="en">EN</button>
+          <button id="btn-ru" class="lang-btn active" data-lang="ru">RU</button>
+        </div>
+        <a href="https://github.com/corenel44/Hidden-Content-Restored" target="_blank" rel="noopener" class="gh-link">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="sidebar-nav"></nav>
+    </aside>
+
+    <main class="main-wrap">
+      <article id="app" class="content-card"></article>
+      <footer class="footer">
+        <span>Hidden Content Restored Wiki <code>v0.1 Beta</code> &bull; Mod <code>v0.3.1</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
