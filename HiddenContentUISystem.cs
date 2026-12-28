@@ -223,6 +223,7 @@ namespace hiddencontent
             _scrollContent.Left.Set(0f, 0f);
             _scrollContent.Top.Set(0f, 0f);
             _scrollContent.Width.Set(GridWidth, 0f);
+            _scrollContent.MaxHeight.Set(100000f, 0f);
             _gridContainer.Append(_scrollContent);
 
             _emptyLabel = new UIText(Language.GetText("Mods.hiddencontent.UI.EmptyCategory"), 0.78f);
@@ -343,6 +344,7 @@ namespace hiddencontent
             }
 
             _contentHeight = Math.Max(ViewportHeight, cursorY + 4f);
+            _scrollContent.MaxHeight.Set(_contentHeight, 0f);
             _scrollContent.Height.Set(_contentHeight, 0f);
             ApplyScrollOffset();
         }
@@ -493,6 +495,7 @@ namespace hiddencontent
 
         public SubcategoryHeader(LocalizedText title, int itemCount, UIElement viewport)
         {
+            IgnoresMouseInteraction = true;
             _viewport = viewport;
             _isEmpty = itemCount == 0;
 
@@ -538,6 +541,7 @@ namespace hiddencontent
 
         public ComingSoonPlaque(LocalizedText text, UIElement viewport)
         {
+            IgnoresMouseInteraction = true;
             _viewport = viewport;
 
             var label = new UIText(text, 0.64f);
@@ -702,13 +706,16 @@ namespace hiddencontent
             if (Main.mouseItem.IsAir)
             {
                 Main.mouseItem.SetDefaults(_itemType);
-                Main.mouseItem.stack = Math.Clamp(amount, 1, Main.mouseItem.maxStack);
+                if (Main.mouseItem.IsAir) return;
+
+                int maxStack = Math.Max(1, Main.mouseItem.maxStack);
+                Main.mouseItem.stack = Math.Clamp(amount, 1, maxStack);
                 SoundEngine.PlaySound(SoundID.Grab);
             }
             else if (Main.mouseItem.type == _itemType && Main.mouseItem.stack < Main.mouseItem.maxStack)
             {
                 int space = Main.mouseItem.maxStack - Main.mouseItem.stack;
-                int add = Math.Clamp(amount, 1, space);
+                int add = Math.Clamp(amount, 1, Math.Max(1, space));
                 Main.mouseItem.stack += add;
                 SoundEngine.PlaySound(SoundID.Grab);
             }

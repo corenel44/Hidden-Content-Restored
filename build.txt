@@ -1,5 +1,5 @@
 displayName = Hidden Content Restored
 author = corenel44
-version = 0.3
+version = 0.3.1
 homepage = https://github.com/corenel44/Hidden-Content-Restored
 buildIgnore = *.md, .git/*, .github/*, .gitignore, .gitattributes, LICENSE
