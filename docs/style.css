@@ -405,6 +405,7 @@ ul.wiki-list li { margin: 6px 0; }
 .rar-expert {
   font-weight: 700;
   background: linear-gradient(90deg, #ff7b7b, #ffd86b, #8bff8b, #6bd4ff, #d58bff);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
