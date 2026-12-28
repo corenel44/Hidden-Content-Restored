@@ -1,10 +1,14 @@
 **Язык:** [English](README.md) | **Русский**
 
-# Hidden Content Restored
-
-<p align="center">
+<div align="center">
   <img src="icon_round.png" alt="Hidden Content Restored" width="140" />
-</p>
+  <h1>Hidden Content Restored</h1>
+  <p>
+    <img src="https://img.shields.io/badge/version-v0.3.1-38bdf8?style=flat-square&labelColor=1e2436" alt="Version" />
+    <img src="https://img.shields.io/badge/by-corenel-f59e0b?style=flat-square&labelColor=1e2436" alt="Author" />
+    <img src="https://img.shields.io/badge/tModLoader-1.4.4-6366f1?style=flat-square&labelColor=1e2436" alt="tModLoader" />
+  </p>
+</div>
 
 Мод для Terraria (tModLoader), восстанавливающий недоступные, нереализованные и удалённые предметы, оставшиеся в файлах игры и старых версиях.
 
