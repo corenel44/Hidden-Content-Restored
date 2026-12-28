@@ -1,11 +1,15 @@
 **Language:** **English** | [Русский](READMEru.md)
 
 # Hidden Content Restored
-### v0.3.1 | by corenel
-
-<p align="center">
+<div align="center">
   <img src="icon_round.png" alt="Hidden Content Restored" width="140" />
-</p>
+  <h1>Hidden Content Restored</h1>
+  <p>
+    <img src="https://img.shields.io/badge/version-v0.3.1-blue?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/by-corenel-blueviolet?style=flat-square" alt="Author" />
+    <img src="https://img.shields.io/badge/tModLoader-1.4.4-green?style=flat-square" alt="tModLoader" />
+  </p>
+</div>
 
 A mod for Terraria (tModLoader) that restores unobtainable, unimplemented, and removed items left in the game's files and legacy versions.
 
