@@ -1,6 +1,7 @@
 **Language:** **English** | [Русский](READMEru.md)
 
 # Hidden Content Restored
+### v0.3.1 | by corenel
 
 <p align="center">
   <img src="icon_round.png" alt="Hidden Content Restored" width="140" />
@@ -8,7 +9,8 @@
 
 A mod for Terraria (tModLoader) that restores unobtainable, unimplemented, and removed items left in the game's files and legacy versions.
 
-> **Note:** version `v0.3` is in active development. Balance and mechanics may change in future updates.
+> [!NOTE]
+> Version `v0.4` is in active development. Balance and mechanics may change in future updates.
 
 ## Features
 
@@ -28,6 +30,8 @@ Browse and use restored items directly from the in-game panel:
 - Added **Oktoberfest** vanity sets (sold by the Clothier during the event).
 - Added the legacy **Zapinator** (drops from Plantera), as well as **Tizona** and **Tonbogiri**.
 - Various bug fixes and stability improvements.
+### Hotfix v0.3.1
+- Fixed critical UI bug where items in lower subcategories couldn't be picked up.
 
 ## Planned
 
