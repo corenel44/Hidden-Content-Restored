@@ -489,6 +489,7 @@ window.WIKI_DATA = {
         ],
         "mech": [
           "Retains its original vanilla characteristics and arrow-firing behavior.",
+          "Apart from standard bow behavior, it can convert Bone Arrows into Bone Arrows from the Marrow (Vanille bow)",
           "Unlocked from hidden status so it persists safely in inventory and chests."
         ],
         "vfx": [],
@@ -558,6 +559,7 @@ window.WIKI_DATA = {
         ],
         "mech": [
           "Сохраняет оригинальные ванильные характеристики и стрельбу стрелами.",
+          "Помимо стандартного поведения лука, он может преобразовывать костяные стрелы в костяные стрелы из \"Позвоночника\" (Ванильный лук).",
           "Снята внутренняя блокировка, поэтому предмет не исчезает и спокойно хранится в сундуках и инвентаре."
         ],
         "vfx": [],
