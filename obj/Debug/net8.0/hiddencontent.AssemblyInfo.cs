@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("hiddencontent")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c76e3ebf5ce1d0d04deb30d1f74b8770f84f3677")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+edfbde6e7a508d895674ef988cb05dcad4781ba5")]
 [assembly: System.Reflection.AssemblyProductAttribute("hiddencontent")]
 [assembly: System.Reflection.AssemblyTitleAttribute("hiddencontent")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
